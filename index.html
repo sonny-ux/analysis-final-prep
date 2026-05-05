@@ -1,0 +1,1535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Modern Analysis — Chapters 1–3 Active Study System</title>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@300;400;500&family=Cinzel:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+  onload="document.addEventListener('DOMContentLoaded',()=>{renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});initAll();})"></script>
+<style>
+:root {
+  --bg:#fafaf8; --surface:#ffffff; --card:#ffffff;
+  --border:#e2ddd6; --border2:#ccc8c0;
+  --text:#1c1917; --muted:#78716c; --subtle:#a8a29e;
+  --ch1:#1d4ed8; --ch1-bg:#eff6ff; --ch1-border:#bfdbfe;
+  --ch2:#15803d; --ch2-bg:#f0fdf4; --ch2-border:#bbf7d0;
+  --ch3:#b45309; --ch3-bg:#fffbeb; --ch3-border:#fde68a;
+  --quiz:#7c3aed; --quiz-bg:#f5f3ff; --quiz-border:#ddd6fe;
+  --prac:#b91c1c; --prac-bg:#fff1f2; --prac-border:#fecdd3;
+  --thm-bg:#f0f9ff; --thm-border:#0284c7;
+  --def-bg:#f0fdf4; --def-border:#16a34a;
+  --warn-bg:#fff7ed; --warn-border:#ea580c;
+  --ctr-bg:#fff1f2; --ctr-border:#e11d48;
+  --key-bg:#fefce8; --key-border:#ca8a04;
+  --chn-bg:#f8f8fc; --chn-border:#6366f1;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'EB Garamond',serif;font-size:17px;line-height:1.75;overflow-x:hidden;}
+
+/* NAV */
+.topnav{position:fixed;top:0;left:0;right:0;z-index:200;background:rgba(250,250,248,.97);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);}
+.nav-scroll{display:flex;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;}
+.nav-scroll::-webkit-scrollbar{display:none;}
+.nav-tab{flex-shrink:0;padding:12px 18px;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);border:none;border-bottom:2px solid transparent;background:none;cursor:pointer;transition:all .15s;white-space:nowrap;}
+.nav-tab:hover{color:var(--text);}
+.nav-tab.a1{color:var(--ch1);border-bottom-color:var(--ch1);}
+.nav-tab.a2{color:var(--ch2);border-bottom-color:var(--ch2);}
+.nav-tab.a3{color:var(--ch3);border-bottom-color:var(--ch3);}
+.nav-tab.aq{color:var(--quiz);border-bottom-color:var(--quiz);}
+.nav-tab.ap{color:var(--prac);border-bottom-color:var(--prac);}
+.pbar{height:2px;background:var(--border);}
+.pfill{height:100%;width:0%;transition:width .1s;}
+
+/* PAGES */
+.page{display:none;padding-top:46px;min-height:100vh;}
+.page.active{display:block;}
+
+/* HERO */
+.hero{padding:32px 20px 26px;border-bottom:1px solid var(--border);}
+.ch-badge{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.2em;text-transform:uppercase;padding:4px 10px;border-radius:2px;margin-bottom:12px;}
+.hero h1{font-family:'Cinzel',serif;font-size:1.65rem;font-weight:600;line-height:1.2;margin-bottom:8px;}
+.hero-sub{font-size:.92rem;color:var(--muted);font-style:italic;}
+
+/* SECTIONS */
+.sec{padding:24px 20px;border-bottom:1px solid var(--border);}
+.sec h2{font-family:'Cinzel',serif;font-size:1.05rem;font-weight:600;margin-bottom:14px;display:flex;align-items:center;gap:10px;}
+.sec-num{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.18em;color:var(--subtle);}
+.prose{font-size:.93rem;line-height:1.8;margin-bottom:16px;}
+.prose p{margin-bottom:.65em;}
+.prose p:last-child{margin-bottom:0;}
+
+/* BOXES */
+.box{border-radius:3px;padding:14px 17px;margin:9px 0;font-size:.9rem;line-height:1.75;}
+.bl{font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:5px;font-weight:500;}
+.bt{font-family:'Cinzel',serif;font-size:.86rem;margin-bottom:7px;}
+.box p{margin-bottom:.45em;}
+.box p:last-child{margin-bottom:0;}
+.bthm{background:var(--thm-bg);border-left:3px solid var(--thm-border);}
+.bthm .bl{color:var(--thm-border);}
+.bdef{background:var(--def-bg);border-left:3px solid var(--def-border);}
+.bdef .bl{color:var(--def-border);}
+.bwarn{background:var(--warn-bg);border-left:3px solid var(--warn-border);}
+.bwarn .bl{color:var(--warn-border);}
+.bctr{background:var(--ctr-bg);border-left:3px solid var(--ctr-border);}
+.bctr .bl{color:var(--ctr-border);}
+.bkey{background:var(--key-bg);border-left:3px solid var(--key-border);}
+.bkey .bl{color:var(--key-border);}
+.bchn{background:var(--chn-bg);border-left:3px solid var(--chn-border);}
+.bchn .bl{color:var(--chn-border);}
+
+/* CHAIN DIAGRAM */
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0;font-size:.82rem;}
+.cn{padding:4px 9px;border-radius:3px;background:var(--bg);border:1px solid var(--border);font-size:.83rem;}
+.ca{color:var(--subtle);font-size:.78rem;}
+
+/* THEOREM CARDS */
+.tc{border:1px solid var(--border);border-radius:4px;margin-bottom:8px;overflow:hidden;background:var(--card);}
+.tc-hdr{width:100%;display:flex;align-items:center;gap:12px;padding:12px 16px;background:none;border:none;cursor:pointer;text-align:left;transition:background .12s;}
+.tc-hdr:hover,.tc-hdr.open{background:var(--bg);}
+.tc-rn{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.15em;color:var(--subtle);flex-shrink:0;min-width:62px;}
+.tc-tt{flex:1;font-family:'EB Garamond',serif;font-size:.97rem;font-weight:500;}
+.tags{display:flex;gap:4px;flex-shrink:0;}
+.tag{font-family:'JetBrains Mono',monospace;font-size:7px;letter-spacing:.1em;text-transform:uppercase;padding:2px 6px;border-radius:10px;font-weight:500;}
+.tcore{background:#fef3c7;color:#92400e;}
+.tname{background:#ede9fe;color:#5b21b6;}
+.texam{background:#fee2e2;color:#991b1b;}
+.tc-arr{font-size:.72rem;color:var(--subtle);transition:transform .15s;}
+.tc-hdr.open .tc-arr{transform:rotate(90deg);}
+.tc-body{display:none;border-top:1px solid var(--border);}
+.tc-body.open{display:block;}
+
+/* INNER TABS */
+.itabs{display:flex;border-bottom:1px solid var(--border);background:var(--bg);overflow-x:auto;scrollbar-width:none;}
+.itabs::-webkit-scrollbar{display:none;}
+.itab{flex-shrink:0;padding:8px 13px;font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);border:none;border-bottom:2px solid transparent;background:none;cursor:pointer;transition:all .12s;}
+.itab:hover{color:var(--text);}
+.itab.active{color:var(--text);border-bottom-color:var(--text);}
+.tp{display:none;padding:16px 18px;}
+.tp.active{display:block;}
+
+/* PROOF STEPS */
+.psteps{margin:8px 0;}
+.ps{display:flex;gap:12px;margin:6px 0;font-size:.9rem;}
+.psn{font-family:'JetBrains Mono',monospace;font-size:.76rem;color:var(--subtle);flex-shrink:0;min-width:20px;margin-top:2px;}
+
+/* QUIZ */
+.qcard{border:1px solid var(--border);border-radius:4px;overflow:hidden;margin-bottom:14px;background:var(--card);}
+.qhdr{padding:14px 18px;background:var(--quiz-bg);border-bottom:1px solid var(--quiz-border);}
+.qnum{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.2em;color:var(--quiz);margin-bottom:6px;}
+.qtext{font-size:.93rem;line-height:1.7;}
+.qchoices{padding:12px 16px;display:grid;gap:6px;}
+.cbtn{width:100%;padding:10px 14px;border:1px solid var(--border);border-radius:3px;background:var(--card);text-align:left;font-family:'EB Garamond',serif;font-size:.9rem;line-height:1.5;cursor:pointer;transition:all .12s;display:flex;gap:10px;align-items:flex-start;}
+.cbtn:hover{background:var(--bg);border-color:var(--border2);}
+.cbtn.correct{background:#f0fdf4;border-color:#16a34a;}
+.cbtn.wrong{background:#fff1f2;border-color:#e11d48;}
+.cbtn.revealed{background:#f0fdf4;border-color:#16a34a;}
+.cl{font-family:'JetBrains Mono',monospace;font-size:.78rem;color:var(--subtle);flex-shrink:0;margin-top:1px;}
+.qfb{display:none;padding:12px 18px;border-top:1px solid var(--border);font-size:.88rem;line-height:1.7;}
+.qfb.show{display:block;}
+.qfb.fb-ok{background:#f0fdf4;}
+.qfb.fb-no{background:#fff1f2;}
+.qpbar{height:4px;background:var(--border);border-radius:2px;margin:14px 20px 6px;}
+.qpfill{height:100%;background:var(--quiz);border-radius:2px;transition:width .3s;}
+.qscore{font-family:'JetBrains Mono',monospace;font-size:.8rem;color:var(--muted);text-align:center;margin:0 20px 14px;}
+
+/* PRACTICE */
+.prcard{border:1px solid var(--border);border-radius:4px;overflow:hidden;margin-bottom:14px;background:var(--card);}
+.prhdr{padding:14px 18px;background:var(--prac-bg);border-bottom:1px solid var(--prac-border);}
+.prnum{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.2em;color:var(--prac);margin-bottom:5px;}
+.prsrc{font-family:'JetBrains Mono',monospace;font-size:8px;color:var(--subtle);margin-top:4px;}
+.prbody{padding:14px 18px;}
+.hints{margin-top:10px;}
+.hbtn{display:flex;align-items:center;gap:8px;padding:8px 13px;border:1px solid var(--border);border-radius:3px;background:var(--bg);font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);cursor:pointer;transition:all .12s;margin-bottom:5px;width:100%;text-align:left;}
+.hbtn:hover{background:var(--surface);border-color:var(--border2);}
+.hcontent{display:none;padding:11px 13px;background:#fffbeb;border:1px solid #fde68a;border-radius:3px;font-size:.88rem;line-height:1.72;margin-bottom:5px;}
+.hcontent.show{display:block;}
+.hlvl{font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:.15em;color:#b45309;margin-bottom:4px;}
+.solcontent{display:none;padding:14px 15px;background:var(--def-bg);border:1px solid var(--def-border);border-radius:3px;font-size:.88rem;line-height:1.75;}
+.solcontent.show{display:block;}
+.solcontent p{margin-bottom:.6em;}
+.solcontent p:last-child{margin-bottom:0;}
+
+/* iPad and tablet (768px – 1100px) */
+@media(min-width:601px) and (max-width:1100px){
+  body{font-size:18px;}
+  .hero{padding:36px 32px 28px;}
+  .hero h1{font-size:1.85rem;}
+  .hero-sub{font-size:1rem;}
+  .sec{padding:28px 32px;}
+  .tp{padding:20px 24px;}
+  .box{padding:16px 20px;font-size:.95rem;}
+  .tc-hdr{padding:15px 20px;}
+  .tc-rn{min-width:80px;font-size:10px;}
+  .tc-tt{font-size:1.02rem;}
+  .itab{padding:10px 16px;font-size:10px;}
+  .prhdr,.qhdr{padding:16px 24px;}
+  .prbody,.qchoices{padding:16px 24px;}
+  .qfb{padding:14px 24px;}
+  .hbtn{padding:11px 16px;}
+  .chain{gap:8px;font-size:.88rem;}
+  .cn{padding:5px 11px;}
+  .cbtn{padding:13px 16px;font-size:.95rem;}
+  .nav-tab{padding:14px 22px;font-size:11px;}
+  .sec h2{font-size:1.12rem;}
+  /* Comfortable max-width in landscape */
+  .page > .hero, .page > .sec, #quiz-area, #quiz-area .qcard,
+  #prac-container, #prac-container .prcard{max-width:860px;margin-left:auto;margin-right:auto;}
+  .hero{max-width:none;}
+}
+/* Phone */
+@media(max-width:600px){
+  body{font-size:16px;}
+  .hero h1{font-size:1.35rem;}
+  .sec{padding:18px 14px;}
+  .tp{padding:14px 14px;}
+}
+/* Touch polish for all mobile/tablet */
+@media(max-width:1100px){
+  .tc-hdr,.cbtn,.hbtn,.itab,.nav-tab{-webkit-tap-highlight-color:transparent;}
+  .tc-hdr{min-height:52px;}
+  .cbtn{min-height:50px;}
+}
+.katex{font-size:1em;}
+.katex-display{margin:.45em 0;overflow-x:auto;}
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="nav-scroll">
+    <button class="nav-tab a1" id="tab-ch1" onclick="showPage('ch1')">Ch. 1 — Real Numbers</button>
+    <button class="nav-tab" id="tab-ch2" onclick="showPage('ch2')">Ch. 2 — Topology</button>
+    <button class="nav-tab" id="tab-ch3" onclick="showPage('ch3')">Ch. 3 — Sequences & Series</button>
+    <button class="nav-tab" id="tab-quiz" onclick="showPage('quiz')">Strategy Trainer</button>
+    <button class="nav-tab" id="tab-prac" onclick="showPage('prac')">Practice Problems</button>
+  </div>
+  <div class="pbar"><div class="pfill" id="pfill"></div></div>
+</nav>
+
+<!-- ═══════════════════════════════════════
+     CHAPTER 1
+═══════════════════════════════════════ -->
+<div class="page active" id="page-ch1">
+<div class="hero" style="border-left:4px solid var(--ch1);">
+  <div class="ch-badge" style="background:var(--ch1-bg);color:var(--ch1);">Chapter 1</div>
+  <h1>The Real and Complex Number Systems</h1>
+  <p class="hero-sub">Ordered fields, the least-upper-bound property, and the existence of $\mathbb{R}$</p>
+</div>
+
+<div class="sec">
+  <h2><span class="sec-num">01.00</span> Chapter Architecture</h2>
+  <div class="prose"><p>Chapter 1 constructs the real number system from first principles. The central object is the <em>least-upper-bound property</em> (completeness), which distinguishes $\mathbb{R}$ from $\mathbb{Q}$. Every major result in this chapter is either a hypothesis for or a consequence of completeness. Recognizing when completeness is being invoked — i.e., whenever you say "$\sup E$ exists" — is the key exam skill for this chapter.</p></div>
+  <div class="chain">
+    <div class="cn">Field Axioms + Order</div><span class="ca">+</span>
+    <div class="cn">LUB Property</div><span class="ca">⟹</span>
+    <div class="cn">Thm 1.11 (inf)</div><span class="ca">⟹</span>
+    <div class="cn">Thm 1.20 (Archimedes)</div><span class="ca">⟹</span>
+    <div class="cn">Density of ℚ</div>
+  </div>
+  <div class="chain" style="margin-top:6px;">
+    <div class="cn">LUB Property</div><span class="ca">⟹</span>
+    <div class="cn">Thm 1.21 (nth roots)</div><span class="ca">⟹</span>
+    <div class="cn">Irrationals exist in ℝ</div>
+  </div>
+</div>
+
+<div class="sec">
+  <h2><span class="sec-num">01.01</span> Least-Upper-Bound Property (Completeness)</h2>
+  <div class="prose"><p>The completeness axiom is what makes $\mathbb{R}$ different from $\mathbb{Q}$. It says: bounded-above nonempty sets always have a supremum. This single property powers almost every existence result in real analysis — finding limits, proving IVT, showing nth roots exist, establishing Cauchy completeness.</p></div>
+
+  <div class="tc" id="tc11">
+    <button class="tc-hdr" onclick="toggleCard('tc11')">
+      <span class="tc-rn">Thm 1.19</span>
+      <span class="tc-tt">Existence of ℝ — Least-Upper-Bound Property</span>
+      <div class="tags"><span class="tag tcore">core</span><span class="tag texam">exam</span></div>
+      <span class="tc-arr">▸</span>
+    </button>
+    <div class="tc-body" id="tc11-body">
+      <div class="itabs">
+        <button class="itab active" onclick="showTab(this,'tc11','stmt')">Statement</button>
+        <button class="itab" onclick="showTab(this,'tc11','hyp')">Hypotheses</button>
+        <button class="itab" onclick="showTab(this,'tc11','ex')">Example</button>
+        <button class="itab" onclick="showTab(this,'tc11','fail')">Failure</button>
+        <button class="itab" onclick="showTab(this,'tc11','chain')">Chains To</button>
+      </div>
+      <div class="tp active" data-c="tc11" data-t="stmt">
+        <div class="box bthm"><div class="bl">Theorem 1.19 — LUB Property</div>
+          <p>There exists an ordered field $\mathbb{R}$ with the <strong>least-upper-bound property</strong>: if $E \subset \mathbb{R}$ is nonempty and bounded above, then $\sup E$ exists in $\mathbb{R}$.</p>
+        </div>
+        <div class="box bdef" style="margin-top:8px;"><div class="bl">Definition — Supremum</div>
+          <p>$\alpha = \sup E$ iff: (i) $\alpha$ is an upper bound of $E$, and (ii) if $\gamma < \alpha$ then $\gamma$ is not an upper bound of $E$.</p>
+          <p>Equivalently: $\forall \varepsilon > 0,\ \exists x \in E: x > \alpha - \varepsilon$.</p>
+        </div>
+      </div>
+      <div class="tp" data-c="tc11" data-t="hyp">
+        <div class="box bkey"><div class="bl">Hypothesis 1 — $E \neq \emptyset$</div>
+          <p>Without this, $\sup \emptyset = -\infty \notin \mathbb{R}$.</p>
+        </div>
+        <div class="box bkey"><div class="bl">Hypothesis 2 — $E$ bounded above</div>
+          <p>$\mathbb{N}$ has no finite upper bound, so $\sup \mathbb{N} = +\infty \notin \mathbb{R}$.</p>
+        </div>
+        <div class="box bkey"><div class="bl">Why "in $\mathbb{R}$" — not $\mathbb{Q}$</div>
+          <p>$E = \{p \in \mathbb{Q}: p^2 < 2\}$ is nonempty and bounded above in $\mathbb{Q}$, yet has no sup in $\mathbb{Q}$. The LUB property fails in $\mathbb{Q}$.</p>
+        </div>
+      </div>
+      <div class="tp" data-c="tc11" data-t="ex">
+        <div class="box bdef"><div class="bl">Canonical Example</div>
+          <p>$E = \{x \in \mathbb{R}: x^2 < 2\}$. Then $\sup E = \sqrt{2} \in \mathbb{R}$. This shows $\mathbb{R}$ has no "gap" at $\sqrt{2}$.</p>
+        </div>
+        <div class="box bkey"><div class="bl">Pattern Recognition</div>
+          <p>Whenever a proof defines a set and claims "$\sup E$ exists," it is invoking the LUB property. The canonical form: define $E$, verify $E \neq \emptyset$ and $E$ bounded above, set $y = \sup E$, then show $y$ has the desired property by eliminating $y^n < x$ and $y^n > x$.</p>
+        </div>
+      </div>
+      <div class="tp" data-c="tc11" data-t="fail">
+        <div class="box bctr"><div class="bl">Failure in $\mathbb{Q}$</div>
+          <p>$E = \{p \in \mathbb{Q}: p^2 < 2\}$ is nonempty and bounded above (by 2) in $\mathbb{Q}$, but $\sup E = \sqrt{2} \notin \mathbb{Q}$. The "gap" at $\sqrt{2}$ is exactly what the LUB property fills in $\mathbb{R}$. This is Rudin's motivating Example 1.1.</p>
+        </div>
+      </div>
+      <div class="tp" data-c="tc11" data-t="chain">
+        <div class="box bchn"><div class="bl">Theorem Chain from LUB</div>
+          <p><strong>→ Thm 1.11:</strong> inf exists (reduce to sup of lower bounds).</p>
+          <p><strong>→ Thm 1.20:</strong> Archimedean property + density of $\mathbb{Q}$.</p>
+          <p><strong>→ Thm 1.21:</strong> nth roots exist (take sup of $\{t: t^n < x\}$).</p>
+          <p><strong>→ Thm 2.28:</strong> $\sup E \in \bar{E}$.</p>
+          <p><strong>→ Thm 3.11:</strong> Completeness: Cauchy $\Rightarrow$ convergent in $\mathbb{R}$.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tc" id="tc12">
+    <button class="tc-hdr" onclick="toggleCard('tc12')">
+      <span class="tc-rn">Thm 1.11</span>
+      <span class="tc-tt">Inf from Sup — Greatest-Lower-Bound Property</span>
+      <div class="tags"><span class="tag tcore">core</span></div>
+      <span class="tc-arr">▸</span>
+    </button>
+    <div class="tc-body" id="tc12-body">
+      <div class="itabs">
+        <button class="itab active" onclick="showTab(this,'tc12','stmt')">Statement</button>
+        <button class="itab" onclick="showTab(this,'tc12','proof')">Proof Idea</button>
+      </div>
+      <div class="tp active" data-c="tc12" data-t="stmt">
+        <div class="box bthm"><div class="bl">Theorem 1.11</div>
+          <p>Suppose $S$ has the LUB property, $B \subset S$ is nonempty and bounded below. Let $L = \{\text{lower bounds of }B\}$. Then $\alpha = \sup L$ exists in $S$, and $\alpha = \inf B$.</p>
+        </div>
+        <div class="box bkey"><div class="bl">Key Idea</div>
+          <p>Every element of $B$ is an upper bound for $L$ (since every lower bound of $B$ is $\leq$ every element of $B$). So $L$ is bounded above, and the LUB property applies to $L$.</p>
+        </div>
+      </div>
+      <div class="tp" data-c="tc12" data-t="proof">
+        <div class="box bdef"><div class="bl">Proof Sketch</div>
+          <div class="psteps">
+            <div class="ps"><span class="psn">1</span><span>$B$ bounded below $\Rightarrow$ $L \neq \emptyset$.</span></div>
+            <div class="ps"><span class="psn">2</span><span>Every $x \in B$ satisfies $x \geq \ell$ for all $\ell \in L$, so every $x \in B$ is an upper bound of $L$. Thus $L$ is bounded above.</span></div>
+            <div class="ps"><span class="psn">3</span><span>LUB gives $\alpha = \sup L$. Show $\alpha \in L$ (i.e., $\alpha \leq x$ for all $x \in B$) and no $\beta > \alpha$ is in $L$. Thus $\alpha = \inf B$.</span></div>
+          </div>
+        </div>
+        <div class="box bdef"><div class="bl">Application — PS1 Ex.7</div>
+          <p>"Let $X \subseteq \mathbb{R}$ be nonempty and bounded below. Show $\inf X$ exists." — directly Thm 1.11 (or: form $-X$, apply LUB, reflect).</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="sec">
+  <h2><span class="sec-num">01.02</span> Archimedean Property and Density of ℚ</h2>
+  <div class="prose"><p>Two immediate consequences of the LUB property that are the engines of all $\varepsilon$-$N$ arguments. The Archimedean property guarantees you can always find $N$ large enough that $1/N < \varepsilon$. Every convergence proof in Chapter 3 uses this without comment.</p></div>
+
+  <div class="tc" id="tc13">
+    <button class="tc-hdr" onclick="toggleCard('tc13')">
+      <span class="tc-rn">Thm 1.20</span>
+      <span class="tc-tt">Archimedean Property + Density of ℚ in ℝ</span>
+      <div class="tags"><span class="tag tcore">core</span><span class="tag texam">exam</span></div>
+      <span class="tc-arr">▸</span>
+    </button>
+    <div class="tc-body" id="tc13-body">
+      <div class="itabs">
+        <button class="itab active" onclick="showTab(this,'tc13','stmt')">Statement</button>
+        <button class="itab" onclick="showTab(this,'tc13','ex')">Applications</button>
+        <button class="itab" onclick="showTab(this,'tc13','proof')">Proof Idea</button>
+      </div>
+      <div class="tp active" data-c="tc13" data-t="stmt">
+        <div class="box bthm"><div class="bl">Theorem 1.20(a) — Archimedean Property</div>
+          <p>If $x, y \in \mathbb{R}$ and $x > 0$, then $\exists$ positive integer $n$: $nx > y$.</p>
+        </div>
+        <div class="box bthm"><div class="bl">Theorem 1.20(b) — Density of ℚ</div>
+          <p>If $x, y \in \mathbb{R}$ and $x < y$, then $\exists p \in \mathbb{Q}$: $x < p < y$.</p>
+        </div>
+      </div>
+      <div class="tp" data-c="tc13" data-t="ex">
+        <div class="box bdef"><div class="bl">Standard Use: $1/N < \varepsilon$</div>
+          <p>For any $\varepsilon > 0$, choose $x = \varepsilon$, $y = 1$ in part (a): $\exists N$ with $N\varepsilon > 1$, i.e., $1/N < \varepsilon$. This is the backbone of every $\varepsilon$-$N$ convergence proof.</p>
+        </div>
+        <div class="box bdef"><div class="bl">Example — $1/n \to 0$</div>
+          <p>Given $\varepsilon > 0$, Archimedean gives $N$ with $N > 1/\varepsilon$. For $n \geq N$: $|1/n - 0| = 1/n \leq 1/N < \varepsilon$.</p>
+        </div>
+      </div>
+      <div class="tp" data-c="tc13" data-t="proof">
+        <div class="box bkey"><div class="bl">Proof of (a) uses LUB</div>
+          <p>Suppose $nx \leq y$ for all $n$. Then $A = \{nx: n \in \mathbb{N}\}$ is bounded above by $y$. By LUB, $\alpha = \sup A$ exists. Since $x > 0$, $\alpha - x < \alpha$, so $\alpha - x$ is not an upper bound: $\exists m \in \mathbb{N}$: $mx > \alpha - x$, i.e., $(m+1)x > \alpha$. But $(m+1)x \in A$, contradicting $\alpha = \sup A$.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tc" id="tc14">
+    <button class="tc-hdr" onclick="toggleCard('tc14')">
+      <span class="tc-rn">Thm 1.21</span>
+      <span class="tc-tt">Existence and Uniqueness of $n$th Roots</span>
+      <div class="tags"><span class="tag tcore">core</span></div>
+      <span class="tc-arr">▸</span>
+    </button>
+    <div class="tc-body" id="tc14-body">
+      <div class="itabs">
+        <button class="itab active" onclick="showTab(this,'tc14','stmt')">Statement</button>
+        <button class="itab" onclick="showTab(this,'tc14','proof')">Proof Template</button>
+      </div>
+      <div class="tp active" data-c="tc14" data-t="stmt">
+        <div class="box bthm"><div class="bl">Theorem 1.21</div>
+          <p>For every real $x > 0$ and integer $n > 0$, $\exists!$ positive real $y$: $y^n = x$. This $y$ is written $x^{1/n}$.</p>
+        </div>
+      </div>
+      <div class="tp" data-c="tc14" data-t="proof">
+        <div class="box bkey"><div class="bl">Proof Template — Classic LUB Argument</div>
+          <div class="psteps">
+            <div class="ps"><span class="psn">1</span><span>Define $E = \{t > 0: t^n < x\}$.</span></div>
+            <div class="ps"><span class="psn">2</span><span>$E \neq \emptyset$: take $t = x/(1+x) < 1$, then $t^n \leq t < x$.</span></div>
+            <div class="ps"><span class="psn">3</span><span>$E$ bounded above: if $t > 1+x$, then $t^n > t > x$, so $t \notin E$. Upper bound: $1+x$.</span></div>
+            <div class="ps"><span class="psn">4</span><span>Let $y = \sup E$ (LUB applies).</span></div>
+            <div class="ps"><span class="psn">5</span><span>Show $y^n = x$: if $y^n < x$, find small $h$ s.t. $(y+h)^n < x$, contradicting $y = \sup E$. If $y^n > x$, find small $k$ s.t. $y-k$ is still an upper bound, contradicting $y = \sup E$. Hence $y^n = x$.</span></div>
+          </div>
+          <p style="margin-top:8px;font-size:.88rem;color:var(--muted);">This proof is a template for dozens of existence arguments in analysis: define a set, take its sup, show the sup has the desired property by ruling out both alternatives.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="sec">
+  <h2><span class="sec-num">01.03</span> Critical Counterexamples for Ch. 1</h2>
+  <div class="box bctr"><div class="bl">Counterexample — ℚ is not complete</div>
+    <p>$E = \{p \in \mathbb{Q}: p^2 < 2\}$ is nonempty and bounded above in $\mathbb{Q}$, but $\sup E = \sqrt{2} \notin \mathbb{Q}$. The LUB property fails in $\mathbb{Q}$. This is the motivating example of Rudin Ch. 1.</p>
+  </div>
+  <div class="box bwarn" style="margin-top:6px;"><div class="bl">Proof Pitfall</div>
+    <p>When claiming "$\sup E$ exists," you must be working in $\mathbb{R}$ (or a complete ordered field). Do not assume suprema exist in $\mathbb{Q}$ or incomplete spaces.</p>
+  </div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     CHAPTER 2
+═══════════════════════════════════════ -->
+<div class="page" id="page-ch2">
+<div class="hero" style="border-left:4px solid var(--ch2);">
+  <div class="ch-badge" style="background:var(--ch2-bg);color:var(--ch2);">Chapter 2</div>
+  <h1>Basic Topology</h1>
+  <p class="hero-sub">Metric spaces, open/closed sets, compactness, connectedness, Heine-Borel</p>
+</div>
+
+<div class="sec">
+  <h2><span class="sec-num">02.00</span> Chapter Architecture</h2>
+  <div class="prose"><p>Chapter 2 builds the topological language of analysis. The crown jewel is the <strong>Heine-Borel theorem</strong>: in $\mathbb{R}^k$, compact $\Leftrightarrow$ closed + bounded. The theorem chain below shows how every result feeds into the next. Note that Heine-Borel is specific to $\mathbb{R}^k$ — in $\mathbb{Q}$, closed and bounded does not imply compact.</p></div>
+  <div class="chain">
+    <div class="cn">Closed + Bounded in $\mathbb{R}^k$</div><span class="ca">⟺</span>
+    <div class="cn">Compact (Heine-Borel 2.41)</div><span class="ca">⟺</span>
+    <div class="cn">Every ∞ subset has a limit point</div>
+  </div>
+  <div class="chain" style="margin-top:6px;">
+    <div class="cn">Compact</div><span class="ca">⟹</span>
+    <div class="cn">Closed (Thm 2.34)</div>
+    <div class="cn" style="margin-left:8px;">Closed ⊂ Compact</div><span class="ca">⟹</span>
+    <div class="cn">Compact (Thm 2.35)</div>
+  </div>
+  <div class="box bwarn" style="margin-top:10px;"><div class="bl">Critical Warning — Heine-Borel fails in ℚ</div>
+    <p>In $\mathbb{Q}$: $\{p \in \mathbb{Q}: 2 < p^2 < 3\}$ is closed and bounded in $\mathbb{Q}$ but not compact (Rudin Ex.16). Always verify you are in $\mathbb{R}^k$ before applying Heine-Borel.</p>
+  </div>
+</div>
+
+<div class="sec">
+  <h2><span class="sec-num">02.01</span> Fundamental Topology Definitions (2.18)</h2>
+  <div class="prose"><p>These definitions are the vocabulary of all that follows. Many exam problems reduce to checking whether a point satisfies one of these definitions, so knowing them cold is non-negotiable.</p></div>
+  <div class="box bdef"><div class="bl">Definition 2.18 — Core Vocabulary</div>
+    <p>In a metric space $(X, d)$ with $E \subseteq X$:</p>
+    <p>• <strong>Neighborhood</strong> of $p$: $N_r(p) = \{q: d(p,q) < r\}$ for some $r > 0$.</p>
+    <p>• <strong>Limit point</strong> of $E$: every $N_r(p)$ contains $q \neq p$ with $q \in E$.</p>
+    <p>• <strong>Isolated point</strong>: $p \in E$, $p$ not a limit point of $E$.</p>
+    <p>• <strong>Closed</strong>: every limit point of $E$ is in $E$.</p>
+    <p>• <strong>Interior point</strong>: $\exists N_r(p) \subseteq E$.</p>
+    <p>• <strong>Open</strong>: every point of $E$ is an interior point.</p>
+    <p>• <strong>Perfect</strong>: closed and every point is a limit point.</p>
+    <p>• <strong>Bounded</strong>: $\exists M, q$: $d(p,q) < M$ for all $p \in E$.</p>
+    <p>• <strong>Dense in $X$</strong>: every point of $X$ is a limit point of $E$, or a point of $E$.</p>
+    <p>• <strong>Closure</strong>: $\bar{E} = E \cup E'$ where $E' = \{$limit points of $E\}$.</p>
+  </div>
+  <div class="box bkey"><div class="bl">Quick Distinguisher — $\{1/n: n \in \mathbb{N}\}$</div>
+    <p>$0$ is the only limit point (not in the set). Points $1/n$ are isolated. Not closed ($0 \notin E$). Not open (no interior points). Not bounded below by a positive number.</p>
+  </div>
+</div>
+
+<div class="sec">
+  <h2><span class="sec-num">02.02</span> Open/Closed Duality and Operations</h2>
+  <div class="prose"><p>The relationship between open and closed is complementation. The critical practical fact is the <em>finiteness requirement</em> for intersections of opens and unions of closeds — its failure is one of the most tested counterexamples.</p></div>
+
+  <div class="tc" id="tc21">
+    <button class="tc-hdr" onclick="toggleCard('tc21')">
+      <span class="tc-rn">Thm 2.23/2.24</span>
+      <span class="tc-tt">Open ↔ Closed Complement; Operations on Open/Closed Sets</span>
+      <div class="tags"><span class="tag tcore">core</span><span class="tag texam">exam</span></div>
+      <span class="tc-arr">▸</span>
+    </button>
+    <div class="tc-body" id="tc21-body">
+      <div class="itabs">
+        <button class="itab active" onclick="showTab(this,'tc21','stmt')">Statements</button>
+        <button class="itab" onclick="showTab(this,'tc21','fail')">Failure Cases</button>
+      </div>
+      <div class="tp active" data-c="tc21" data-t="stmt">
+        <div class="box bthm"><div class="bl">Theorem 2.23 — Complement Duality</div>
+          <p>$E$ is open $\iff$ $E^c$ is closed.</p>
+        </div>
+        <div class="box bthm" style="margin-top:8px;"><div class="bl">Theorem 2.24 — Operations</div>
+          <p>(a) Arbitrary union of open sets is open.</p>
+          <p>(b) Arbitrary intersection of closed sets is closed.</p>
+          <p>(c) <strong>Finite</strong> intersection of open sets is open.</p>
+          <p>(d) <strong>Finite</strong> union of closed sets is closed.</p>
+        </div>
+        <div class="box bwarn" style="margin-top:8px;"><div class="bl">The Finiteness Requirement</div>
+          <p>Parts (c) and (d) require finiteness. Infinite versions fail. This is one of the most tested distinctions in analysis.</p>
+        </div>
+      </div>
+      <div class="tp" data-c="tc21" data-t="fail">
+        <div class="box bctr"><div class="bl">Failure — Infinite Intersection of Opens (Rudin Ex.2.25)</div>
+          <p>$G_n = (-1/n, 1/n)$ open for each $n$. But $\bigcap_{n=1}^\infty G_n = \{0\}$, which is closed (not open) in $\mathbb{R}$.</p>
+        </div>
+        <div class="box bctr"><div class="bl">Failure — Infinite Union of Closed Sets</div>
+          <p>$F_n = [1/n, 1]$ closed for each $n$. But $\bigcup_{n=1}^\infty F_n = (0, 1]$, which is not closed ($0$ is a limit point not in the set).</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="sec">
+  <h2><span class="sec-num">02.03</span> Closure and the Supremum</h2>
+  <div class="prose"><p>The closure $\bar{E}$ is the smallest closed set containing $E$. Theorem 2.28 connects closure directly to the LUB property and is the engine of the standard argument "sup of a closed set is in the set."</p></div>
+
+  <div class="tc" id="tc22">
+    <button class="tc-hdr" onclick="toggleCard('tc22')">
+      <span class="tc-rn">Thm 2.27/2.28</span>
+      <span class="tc-tt">Properties of Closure; Sup Lives in Closure</span>
+      <div class="tags"><span class="tag tcore">core</span><span class="tag texam">exam</span></div>
+      <span class="tc-arr">▸</span>
+    </button>
+    <div class="tc-body" id="tc22-body">
+      <div class="itabs">
+        <button class="itab active" onclick="showTab(this,'tc22','stmt')">Statements</button>
+        <button class="itab" onclick="showTab(this,'tc22','ex')">Key Application</button>
+      </div>
+      <div class="tp active" data-c="tc22" data-t="stmt">
+        <div class="box bthm"><div class="bl">Theorem 2.27 — Closure Properties</div>
+          <p>(a) $\bar{E}$ is closed. (b) $E = \bar{E}$ iff $E$ is closed. (c) If $F$ closed and $F \supseteq E$, then $F \supseteq \bar{E}$. So $\bar{E}$ is the <em>smallest</em> closed set containing $E$.</p>
+        </div>
+        <div class="box bthm" style="margin-top:8px;"><div class="bl">Theorem 2.28 — Sup in Closure</div>
+          <p>Let $E \subset \mathbb{R}$ be nonempty and bounded above. Let $y = \sup E$. Then $y \in \bar{E}$. Hence $y \in E$ if $E$ is closed.</p>
+        </div>
+      </div>
+      <div class="tp" data-c="tc22" data-t="ex">
+        <div class="box bdef"><div class="bl">Standard Exam Pattern — PS3 Ex.4</div>
+          <p>"$A$ bounded, closed $\Rightarrow \sup A \in A$."</p>
+          <div class="psteps">
+            <div class="ps"><span class="psn">1</span><span>$A$ bounded above $\Rightarrow$ $\sup A$ exists (LUB, Thm 1.19).</span></div>
+            <div class="ps"><span class="psn">2</span><span>$\sup A \in \bar{A}$ (Thm 2.28).</span></div>
+            <div class="ps"><span class="psn">3</span><span>$A$ closed $\Rightarrow$ $A = \bar{A}$ (Thm 2.27b), so $\sup A \in A$.</span></div>
+          </div>
+          <p style="margin-top:8px;font-size:.88rem;color:var(--muted);">Note: if $A$ is open, sup may not be in $A$. E.g., $(0,1)$: $\sup = 1 \notin (0,1)$.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="sec">
+  <h2><span class="sec-num">02.04</span> Compactness</h2>
+  <div class="prose"><p>Compactness is the most powerful single property in real analysis. Formally defined by the open cover condition, in $\mathbb{R}^k$ it reduces to closed + bounded. The key results below build the logical chain from definition to Heine-Borel.</p></div>
+
+  <div class="tc" id="tc23">
+    <button class="tc-hdr" onclick="toggleCard('tc23')">
+      <span class="tc-rn">Thm 2.34/2.35</span>
+      <span class="tc-tt">Compact Sets are Closed; Closed Subsets of Compact are Compact</span>
+      <div class="tags"><span class="tag tcore">core</span></div>
+      <span class="tc-arr">▸</span>
+    </button>
+    <div class="tc-body" id="tc23-body">
+      <div class="itabs">
+        <button class="itab active" onclick="showTab(this,'tc23','stmt')">Statements</button>
+        <button class="itab" onclick="showTab(this,'tc23','fail')">Failures</button>
+      </div>
+      <div class="tp active" data-c="tc23" data-t="stmt">
+        <div class="box bthm"><div class="bl">Theorem 2.34 — Compact ⟹ Closed</div>
+          <p>Compact subsets of metric spaces are closed.</p>
+        </div>
+        <div class="box bthm" style="margin-top:7px;"><div class="bl">Theorem 2.35 — Closed ⊂ Compact ⟹ Compact</div>
+          <p>Closed subsets of compact sets are compact.</p>
+        </div>
+        <div class="box bchn" style="margin-top:7px;"><div class="bl">Corollary</div>
+          <p>If $F$ closed and $K$ compact, then $F \cap K$ is compact. (It's closed in $K$, hence compact by 2.35.)</p>
+        </div>
+      </div>
+      <div class="tp" data-c="tc23" data-t="fail">
+        <div class="box bctr"><div class="bl">Converse Fails: Closed ≠ Compact</div>
+          <p>$\mathbb{R}$ is closed but not compact. $[0,\infty)$ is closed but not compact. Closed only implies compact when the set is also bounded (in $\mathbb{R}^k$).</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tc" id="tc24">
+    <button class="tc-hdr" onclick="toggleCard('tc24')">
+      <span class="tc-rn">Thm 2.36/2.37/2.38</span>
+      <span class="tc-tt">Finite Intersection Property; Infinite Subset; Nested Intervals</span>
+      <div class="tags"><span class="tag tcore">core</span></div>
+      <span class="tc-arr">▸</span>
+    </button>
+    <div class="tc-body" id="tc24-body">
+      <div class="itabs">
+        <button class="itab active" onclick="showTab(this,'tc24','stmt')">Statements</button>
+        <button class="itab" onclick="showTab(this,'tc24','ex')">Applications</button>
+      </div>
+      <div class="tp active" data-c="tc24" data-t="stmt">
+        <div class="box bthm"><div class="bl">Theorem 2.36 — Finite Intersection Property</div>
+          <p>If $\{K_\alpha\}$ are compact and every finite subcollection has nonempty intersection, then $\bigcap K_\alpha \neq \emptyset$. <strong>Corollary:</strong> Nested nonempty compact sets $K_1 \supseteq K_2 \supseteq \cdots$ satisfy $\bigcap K_n \neq \emptyset$.</p>
+        </div>
+        <div class="box bthm" style="margin-top:7px;"><div class="bl">Theorem 2.37 — Infinite Subset Has Limit Point</div>
+          <p>If $E$ is an infinite subset of compact $K$, then $E$ has a limit point in $K$.</p>
+        </div>
+        <div class="box bthm" style="margin-top:7px;"><div class="bl">Theorem 2.38 — Nested Intervals</div>
+          <p>If $\{I_n = [a_n, b_n]\}$ in $\mathbb{R}^1$ with $I_n \supseteq I_{n+1}$, then $\bigcap_{n=1}^\infty I_n \neq \emptyset$.</p>
+        </div>
+      </div>
+      <div class="tp" data-c="tc24" data-t="ex">
+        <div class="box bdef"><div class="bl">Thm 2.37 → Seq. Bolzano-Weierstrass</div>
+          <p>Thm 2.37 (set version) is what makes BW for sequences (Thm 3.6) work: given a bounded sequence, its range is a bounded subset of $\mathbb{R}^k$. Embed in a $k$-cell (compact by Thm 2.40); apply 2.37 to get a limit point; extract the convergent subsequence.</p>
+        </div>
+        <div class="box bdef"><div class="bl">Thm 2.38 — Completeness via Nested Intervals (PS4 Ex.1)</div>
+          <p>The nested interval theorem + Archimedean property imply the completeness axiom. This was Exercise 4.1.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="sec">
+  <h2><span class="sec-num">02.05</span> Heine-Borel and Bolzano-Weierstrass</h2>
+  <div class="prose"><p>These are the crown theorems of Chapter 2. Heine-Borel gives a concrete characterization of compactness in $\mathbb{R}^k$. Bolzano-Weierstrass (point form) says every bounded infinite set has an accumulation point.</p></div>
+
+  <div class="tc" id="tc25">
+    <button class="tc-hdr" onclick="toggleCard('tc25')">
+      <span class="tc-rn">Thm 2.41</span>
+      <span class="tc-tt">Heine-Borel Theorem</span>
+      <div class="tags"><span class="tag tname">named</span><span class="tag tcore">core</span><span class="tag texam">exam</span></div>
+      <span class="tc-arr">▸</span>
+    </button>
+    <div class="tc-body" id="tc25-body">
+      <div class="itabs">
+        <button class="itab active" onclick="showTab(this,'tc25','stmt')">Statement</button>
+        <button class="itab" onclick="showTab(this,'tc25','hyp')">Hypotheses</button>
+        <button class="itab" onclick="showTab(this,'tc25','ex')">Using It</button>
+        <button class="itab" onclick="showTab(this,'tc25','fail')">Failure</button>
+        <button class="itab" onclick="showTab(this,'tc25','chain')">Chains To</button>
+      </div>
+      <div class="tp active" data-c="tc25" data-t="stmt">
+        <div class="box bthm"><div class="bl">Theorem 2.41 — Heine-Borel (in $\mathbb{R}^k$)</div>
+          <p>If $E \subset \mathbb{R}^k$, the following are equivalent:</p>
+          <p>(a) $E$ is closed and bounded.</p>
+          <p>(b) $E$ is compact.</p>
+          <p>(c) Every infinite subset of $E$ has a limit point in $E$.</p>
+        </div>
+      </div>
+      <div class="tp" data-c="tc25" data-t="hyp">
+        <div class="box bkey"><div class="bl">Hypothesis — Must be in $\mathbb{R}^k$</div>
+          <p>In a general metric space, (a) does not imply (b). The implication (b) $\Rightarrow$ (a) and (b) $\Leftrightarrow$ (c) hold in any metric space, but (a) $\Rightarrow$ (b) requires $\mathbb{R}^k$.</p>
+        </div>
+      </div>
+      <div class="tp" data-c="tc25" data-t="ex">
+        <div class="box bdef"><div class="bl">Standard Approach: Show Compact via Heine-Borel</div>
+          <div class="psteps">
+            <div class="ps"><span class="psn">1</span><span>Show $E$ is bounded: $\exists M$ s.t. $|x| \leq M$ for all $x \in E$.</span></div>
+            <div class="ps"><span class="psn">2</span><span>Show $E$ is closed: every limit point of $E$ is in $E$ (equivalently, $E^c$ is open).</span></div>
+            <div class="ps"><span class="psn">3</span><span>Conclude: $E$ is compact by Heine-Borel (Thm 2.41) in $\mathbb{R}^k$.</span></div>
+          </div>
+        </div>
+        <div class="box bdef"><div class="bl">Example — PS3 Ex.7</div>
+          <p>$A = \{0\} \cup \{1/n\}$: bounded ($\subseteq [0,1]$), closed (only limit point $0$ is in $A$). By Heine-Borel, $A$ is compact.</p>
+        </div>
+      </div>
+      <div class="tp" data-c="tc25" data-t="fail">
+        <div class="box bctr"><div class="bl">Failure in ℚ (Rudin Ex.16)</div>
+          <p>$E = \{p \in \mathbb{Q}: 2 < p^2 < 3\}$ is closed and bounded in $\mathbb{Q}$, but not compact. The "boundary" points $\pm\sqrt{2}, \pm\sqrt{3}$ are irrational, so $E$ is missing its limit points from $\mathbb{R}$'s perspective.</p>
+        </div>
+        <div class="box bctr"><div class="bl">Bounded but not closed: not compact</div>
+          <p>$(0,1)$: bounded, not closed ($0$ and $1$ are limit points not in the set). Cover $\{(1/n,1)\}_{n \geq 1}$ has no finite subcover.</p>
+        </div>
+        <div class="box bctr"><div class="bl">Closed but not bounded: not compact</div>
+          <p>$\mathbb{R}$: closed but not bounded. Cover $\{(-n,n)\}$ has no finite subcover.</p>
+        </div>
+      </div>
+      <div class="tp" data-c="tc25" data-t="chain">
+        <div class="box bchn"><div class="bl">What Compactness Gives You</div>
+          <p><strong>→ Thm 2.37:</strong> Every infinite subset has a limit point in $K$.</p>
+          <p><strong>→ Thm 3.6:</strong> Every sequence in $K$ has a convergent subsequence.</p>
+          <p><strong>→ Thm 4.19 (Ch.4):</strong> Continuous on compact $\Rightarrow$ uniformly continuous.</p>
+          <p><strong>→ Thm 4.16 (Ch.4):</strong> Continuous on compact $\Rightarrow$ attains max and min.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tc" id="tc26">
+    <button class="tc-hdr" onclick="toggleCard('tc26')">
+      <span class="tc-rn">Thm 2.42</span>
+      <span class="tc-tt">Bolzano–Weierstrass (Point Form)</span>
+      <div class="tags"><span class="tag tname">named</span><span class="tag tcore">core</span></div>
+      <span class="tc-arr">▸</span>
+    </button>
+    <div class="tc-body" id="tc26-body">
+      <div class="itabs">
+        <button class="itab active" onclick="showTab(this,'tc26','stmt')">Statement</button>
+        <button class="itab" onclick="showTab(this,'tc26','chain')">→ Seq. BW</button>
+      </div>
+      <div class="tp active" data-c="tc26" data-t="stmt">
+        <div class="box bthm"><div class="bl">Theorem 2.42 — Bolzano-Weierstrass (Point Form)</div>
+          <p>Every bounded infinite subset of $\mathbb{R}^k$ has a limit point in $\mathbb{R}^k$.</p>
+        </div>
+        <div class="box bkey"><div class="bl">Proof Idea</div>
+          <p>$E$ bounded $\Rightarrow$ $E \subseteq I$ for some $k$-cell $I$. By Thm 2.40, $I$ is compact. By Thm 2.37, $E$ (infinite subset of $I$) has a limit point in $I \subseteq \mathbb{R}^k$.</p>
+        </div>
+      </div>
+      <div class="tp" data-c="tc26" data-t="chain">
+        <div class="box bchn"><div class="bl">Thm 2.42 → Thm 3.6 (Seq. BW)</div>
+          <p>Every bounded sequence in $\mathbb{R}^k$ has a convergent subsequence. Proof: if the range is infinite, Thm 2.42 gives a limit point $x^*$; extract a subsequence converging to $x^*$. If the range is finite, some value repeats infinitely — constant (hence convergent) subsequence.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="sec">
+  <h2><span class="sec-num">02.06</span> Connected Sets</h2>
+  <div class="prose"><p>Connectedness captures the intuition that a set has no gaps. In $\mathbb{R}$, the connected sets are exactly the intervals — a complete characterization that directly powers the Intermediate Value Theorem in Chapter 4.</p></div>
+
+  <div class="tc" id="tc27">
+    <button class="tc-hdr" onclick="toggleCard('tc27')">
+      <span class="tc-rn">Thm 2.47</span>
+      <span class="tc-tt">Connected Subsets of $\mathbb{R}$ = Intervals</span>
+      <div class="tags"><span class="tag tcore">core</span><span class="tag texam">exam</span></div>
+      <span class="tc-arr">▸</span>
+    </button>
+    <div class="tc-body" id="tc27-body">
+      <div class="itabs">
+        <button class="itab active" onclick="showTab(this,'tc27','stmt')">Statement</button>
+        <button class="itab" onclick="showTab(this,'tc27','proof')">Proof Idea</button>
+        <button class="itab" onclick="showTab(this,'tc27','chain')">Applications</button>
+      </div>
+      <div class="tp active" data-c="tc27" data-t="stmt">
+        <div class="box bthm"><div class="bl">Theorem 2.47</div>
+          <p>$E \subseteq \mathbb{R}^1$ is connected $\iff$ it has the betweenness property: $x, y \in E$, $x < z < y$ $\Rightarrow$ $z \in E$.</p>
+          <p style="margin-top:6px;">The connected subsets of $\mathbb{R}$ are: the empty set, single points, open intervals, closed intervals, half-open intervals, and all of $\mathbb{R}$.</p>
+        </div>
+      </div>
+      <div class="tp" data-c="tc27" data-t="proof">
+        <div class="box bkey"><div class="bl">Proof Sketch (⟸ direction, key step)</div>
+          <p>Suppose $E$ has betweenness but $E = A \cup B$ (separated). Pick $x \in A$, $y \in B$, WLOG $x < y$. Let $z = \sup(A \cap [x,y])$. By Thm 2.28, $z \in \bar{A}$. Since $A, B$ separated, $z \notin B$. Thus $z \notin E$. But $x \leq z \leq y$ and $E$ has betweenness, so $z$ should be in $E$ — contradiction.</p>
+        </div>
+      </div>
+      <div class="tp" data-c="tc27" data-t="chain">
+        <div class="box bchn"><div class="bl">→ IVT (Ch. 4) and PS4 Ex.6</div>
+          <p><strong>IVT:</strong> Continuous image of connected = connected (Thm 4.22). $[a,b]$ connected, so $f([a,b])$ is connected in $\mathbb{R}$, hence an interval containing all values between $f(a)$ and $f(b)$.</p>
+          <p style="margin-top:6px;"><strong>PS4 Ex.6:</strong> If $A, B$ connected and $A \cap B \neq \emptyset$, then $A \cup B$ is connected. Proof: suppose $A \cup B = U \cup V$ separated; $A$ connected forces $A \subseteq U$ or $A \subseteq V$, same for $B$; $A \cap B \neq \emptyset$ forces them into same piece, contradicting $V$ nonempty.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="sec">
+  <h2><span class="sec-num">02.07</span> Countability</h2>
+  <div class="prose"><p>The countability results establish that $\mathbb{Q}$ is countable but $\mathbb{R}$ is not. These appear in PS3 exercises and underlie various analysis arguments.</p></div>
+
+  <div class="tc" id="tc28">
+    <button class="tc-hdr" onclick="toggleCard('tc28')">
+      <span class="tc-rn">Thm 2.12–2.14</span>
+      <span class="tc-tt">Countable Unions; ℚ Countable; ℝ Uncountable (Cantor Diagonal)</span>
+      <div class="tags"><span class="tag tcore">core</span></div>
+      <span class="tc-arr">▸</span>
+    </button>
+    <div class="tc-body" id="tc28-body">
+      <div class="itabs">
+        <button class="itab active" onclick="showTab(this,'tc28','stmt')">Statements</button>
+        <button class="itab" onclick="showTab(this,'tc28','proof')">Cantor Diagonal</button>
+      </div>
+      <div class="tp active" data-c="tc28" data-t="stmt">
+        <div class="box bthm"><div class="bl">Theorem 2.12 — Countable Union</div>
+          <p>Countable union of countable sets is countable. (Diagonal enumeration.)</p>
+        </div>
+        <div class="box bthm" style="margin-top:7px;"><div class="bl">Theorem 2.13 — ℚ is Countable</div>
+          <p>If $A$ countable, the set of $n$-tuples from $A$ is countable. Corollary: $\mathbb{Q}$ is countable.</p>
+        </div>
+        <div class="box bthm" style="margin-top:7px;"><div class="bl">Theorem 2.14 — ℝ is Uncountable</div>
+          <p>The set of all $\{0,1\}$-valued sequences is uncountable. Hence $\mathbb{R}$ is uncountable.</p>
+        </div>
+      </div>
+      <div class="tp" data-c="tc28" data-t="proof">
+        <div class="box bkey"><div class="bl">Cantor Diagonal Argument</div>
+          <p>Suppose $E = \{s_1, s_2, \ldots\}$ is a countable set of $\{0,1\}$-sequences. Construct $s$ by: the $n$-th digit of $s$ is $1 - $ (the $n$-th digit of $s_n$). Then $s \neq s_n$ for every $n$ (they differ in the $n$-th digit). So $s \notin E$, yet $s$ is a valid $\{0,1\}$-sequence. Every countable subset is a proper subset, so the full set is uncountable.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     CHAPTER 3
+═══════════════════════════════════════ -->
+<div class="page" id="page-ch3">
+<div class="hero" style="border-left:4px solid var(--ch3);">
+  <div class="ch-badge" style="background:var(--ch3-bg);color:var(--ch3);">Chapter 3</div>
+  <h1>Numerical Sequences and Series</h1>
+  <p class="hero-sub">Convergence, Cauchy sequences, lim sup/inf, monotone convergence, and series tests</p>
+</div>
+
+<div class="sec">
+  <h2><span class="sec-num">03.00</span> Chapter Architecture</h2>
+  <div class="prose"><p>Chapter 3 applies the topological machinery of Chapter 2 to sequences. The three pillars are: the Cauchy criterion (convergent $\Leftrightarrow$ Cauchy in $\mathbb{R}^k$), the Monotone Convergence Theorem, and Bolzano-Weierstrass for sequences. These together handle virtually all convergence questions.</p></div>
+  <div class="chain">
+    <div class="cn">Bounded sequence</div><span class="ca">⟹</span>
+    <div class="cn">BW: convergent subseq (Thm 3.6)</div>
+  </div>
+  <div class="chain" style="margin-top:6px;">
+    <div class="cn">Monotone + Bounded</div><span class="ca">⟹</span>
+    <div class="cn">Convergent (MCT)</div>
+  </div>
+  <div class="chain" style="margin-top:6px;">
+    <div class="cn">Convergent</div><span class="ca">⟹</span>
+    <div class="cn">Cauchy</div><span class="ca">⟺ (in ℝᵏ)</span>
+    <div class="cn">Convergent</div>
+  </div>
+  <div class="box bwarn" style="margin-top:10px;"><div class="bl">Key Distinction</div>
+    <p>Cauchy $\Rightarrow$ convergent holds in $\mathbb{R}^k$ but NOT in general. In $\mathbb{Q}$: the decimal approximations to $\pi$ form a Cauchy sequence that doesn't converge in $\mathbb{Q}$. (PS5 Ex.8.2)</p>
+  </div>
+</div>
+
+<div class="sec">
+  <h2><span class="sec-num">03.01</span> Convergence: Definition and Basic Properties</h2>
+  <div class="prose"><p>The $\varepsilon$-$N$ definition is the engine. Three foundational facts — uniqueness of limits, convergent implies bounded, and sequential limit laws — are used constantly without comment and must be second nature.</p></div>
+
+  <div class="tc" id="tc31">
+    <button class="tc-hdr" onclick="toggleCard('tc31')">
+      <span class="tc-rn">Thm 3.2/3.3</span>
+      <span class="tc-tt">Limits are Unique; Convergent ⟹ Bounded</span>
+      <div class="tags"><span class="tag tcore">core</span></div>
+      <span class="tc-arr">▸</span>
+    </button>
+    <div class="tc-body" id="tc31-body">
+      <div class="itabs">
+        <button class="itab active" onclick="showTab(this,'tc31','stmt')">Statements</button>
+        <button class="itab" onclick="showTab(this,'tc31','proof')">Proof Sketches</button>
+      </div>
+      <div class="tp active" data-c="tc31" data-t="stmt">
+        <div class="box bdef"><div class="bl">Definition — Convergence</div>
+          <p>$\{p_n\} \to p$ in $(X,d)$ if: $\forall \varepsilon > 0,\ \exists N$: $n \geq N \Rightarrow d(p_n, p) < \varepsilon$.</p>
+        </div>
+        <div class="box bthm" style="margin-top:8px;"><div class="bl">Uniqueness of Limits (PS5 Ex.7)</div>
+          <p>If $x_n \to x$ and $x_n \to y$, then $x = y$.</p>
+        </div>
+        <div class="box bthm" style="margin-top:7px;"><div class="bl">Convergent ⟹ Bounded</div>
+          <p>Every convergent sequence is bounded.</p>
+        </div>
+      </div>
+      <div class="tp" data-c="tc31" data-t="proof">
+        <div class="box bkey"><div class="bl">Proof — Uniqueness</div>
+          <p>$d(x,y) \leq d(x,x_n) + d(x_n,y) < 2\varepsilon$ for large $n$. Since $\varepsilon > 0$ was arbitrary, $d(x,y) = 0$, so $x = y$.</p>
+        </div>
+        <div class="box bkey"><div class="bl">Proof — Bounded</div>
+          <p>Apply def with $\varepsilon = 1$: $\exists N$ s.t. $n \geq N \Rightarrow d(x_n, x) < 1$. Let $M = \max(d(x_1,x),\ldots,d(x_{N-1},x), 1)$. Then all terms lie in $B_{M+1}(x)$.</p>
+        </div>
+        <div class="box bdef"><div class="bl">Example — PS5 Ex.3: $\lim(\sqrt{n^2+n}-n)$</div>
+          <p>Multiply by conjugate: $\frac{n}{\sqrt{n^2+n}+n} = \frac{1}{\sqrt{1+1/n}+1} \to \frac{1}{1+1} = \frac{1}{2}$.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="sec">
+  <h2><span class="sec-num">03.02</span> Subsequences and Bolzano-Weierstrass</h2>
+  <div class="prose"><p>The sequential Bolzano-Weierstrass theorem is the mechanism for extracting convergence from boundedness alone. It connects directly to Heine-Borel: compact sets in $\mathbb{R}^k$ are exactly those in which every sequence has a convergent subsequence.</p></div>
+
+  <div class="tc" id="tc32">
+    <button class="tc-hdr" onclick="toggleCard('tc32')">
+      <span class="tc-rn">Thm 3.6/3.7</span>
+      <span class="tc-tt">BW for Sequences; Set of Subsequential Limits is Closed</span>
+      <div class="tags"><span class="tag tname">named</span><span class="tag tcore">core</span><span class="tag texam">exam</span></div>
+      <span class="tc-arr">▸</span>
+    </button>
+    <div class="tc-body" id="tc32-body">
+      <div class="itabs">
+        <button class="itab active" onclick="showTab(this,'tc32','stmt')">Statements</button>
+        <button class="itab" onclick="showTab(this,'tc32','ex')">PS5 Ex.1</button>
+        <button class="itab" onclick="showTab(this,'tc32','fail')">Failure</button>
+      </div>
+      <div class="tp active" data-c="tc32" data-t="stmt">
+        <div class="box bthm"><div class="bl">Theorem 3.6 — BW for Sequences</div>
+          <p>Every bounded sequence in $\mathbb{R}^k$ contains a convergent subsequence.</p>
+        </div>
+        <div class="box bthm" style="margin-top:7px;"><div class="bl">Theorem 3.7 — Subsequential Limits are Closed</div>
+          <p>Let $E^* = \{\text{subsequential limits of } \{x_n\}\}$. Then $E^*$ is closed.</p>
+        </div>
+      </div>
+      <div class="tp" data-c="tc32" data-t="ex">
+        <div class="box bdef"><div class="bl">PS5 Ex.1 — Proof that $\mathcal{A}$ is closed</div>
+          <p>Take any limit point $y$ of $\mathcal{A}$ (the set of subsequential limits).</p>
+          <div class="psteps">
+            <div class="ps"><span class="psn">1</span><span>For each $k$, $\exists a_k \in \mathcal{A}$ with $|a_k - y| < 1/k$.</span></div>
+            <div class="ps"><span class="psn">2</span><span>Each $a_k$ is a subsequential limit, so $\exists x_{n_{k,j}} \to a_k$. Choose $j_k$ with $|x_{n_{k,j_k}} - a_k| < 1/k$.</span></div>
+            <div class="ps"><span class="psn">3</span><span>$|x_{n_{k,j_k}} - y| \leq |x_{n_{k,j_k}} - a_k| + |a_k - y| < 2/k \to 0$. So $y \in \mathcal{A}$.</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="tp" data-c="tc32" data-t="fail">
+        <div class="box bctr"><div class="bl">BW Fails Without Boundedness</div>
+          <p>$x_n = n$ is unbounded; no subsequence converges. Boundedness is essential.</p>
+        </div>
+        <div class="box bctr"><div class="bl">PS5 Ex.4 — Discrete Metric</div>
+          <p>$x_n = 1/(2n+3)$ is bounded but doesn't converge in $(\mathbb{R}, d_{\text{disc}})$: convergence requires $x_n = L$ eventually, which never happens. BW applies to $\mathbb{R}^k$ with Euclidean metric.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="sec">
+  <h2><span class="sec-num">03.03</span> Cauchy Sequences and Completeness</h2>
+  <div class="prose"><p>The Cauchy criterion is the key tool for proving convergence without knowing the limit in advance. It replaces "sequence gets close to $L$" with "terms get close to each other." In $\mathbb{R}^k$, these are equivalent by completeness.</p></div>
+
+  <div class="tc" id="tc33">
+    <button class="tc-hdr" onclick="toggleCard('tc33')">
+      <span class="tc-rn">Thm 3.11</span>
+      <span class="tc-tt">Cauchy Criterion — Convergent iff Cauchy in $\mathbb{R}^k$</span>
+      <div class="tags"><span class="tag tcore">core</span><span class="tag texam">exam</span></div>
+      <span class="tc-arr">▸</span>
+    </button>
+    <div class="tc-body" id="tc33-body">
+      <div class="itabs">
+        <button class="itab active" onclick="showTab(this,'tc33','stmt')">Statement</button>
+        <button class="itab" onclick="showTab(this,'tc33','proof')">Proof Direction</button>
+        <button class="itab" onclick="showTab(this,'tc33','fail')">Failure in ℚ</button>
+      </div>
+      <div class="tp active" data-c="tc33" data-t="stmt">
+        <div class="box bdef"><div class="bl">Definition — Cauchy Sequence</div>
+          <p>$\{x_n\}$ Cauchy: $\forall \varepsilon > 0,\ \exists N$: $m, n \geq N \Rightarrow d(x_m, x_n) < \varepsilon$.</p>
+        </div>
+        <div class="box bthm" style="margin-top:8px;"><div class="bl">Theorem 3.11 — Cauchy Criterion</div>
+          <p>In $\mathbb{R}^k$: $\{x_n\}$ converges $\iff$ $\{x_n\}$ is Cauchy.</p>
+        </div>
+      </div>
+      <div class="tp" data-c="tc33" data-t="proof">
+        <div class="box bkey"><div class="bl">Proof: Cauchy ⟹ Convergent (key direction)</div>
+          <div class="psteps">
+            <div class="ps"><span class="psn">1</span><span>Cauchy $\Rightarrow$ bounded (PS5 Ex.8.1 — apply def with $\varepsilon = 1$).</span></div>
+            <div class="ps"><span class="psn">2</span><span>Bounded in $\mathbb{R}^k$ $\Rightarrow$ has convergent subsequence $x_{n_k} \to x$ (BW, Thm 3.6).</span></div>
+            <div class="ps"><span class="psn">3</span><span>Cauchy + convergent subsequence: for large $n$, $d(x_n, x) \leq d(x_n, x_{n_k}) + d(x_{n_k}, x) < 2\varepsilon$. So $x_n \to x$.</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="tp" data-c="tc33" data-t="fail">
+        <div class="box bctr"><div class="bl">Failure in ℚ (PS5 Ex.8.2)</div>
+          <p>The decimal approximations to $\pi$: $3, 3.1, 3.14, 3.141, \ldots$ form a Cauchy sequence in $\mathbb{Q}$ but converge to $\pi \notin \mathbb{Q}$. $\mathbb{Q}$ is not complete.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="sec">
+  <h2><span class="sec-num">03.04</span> Monotone Convergence and Lim Sup/Inf</h2>
+  <div class="prose"><p>The MCT is the most practical convergence tool: if a sequence is monotone and bounded, it converges — no $\varepsilon$-$N$ argument needed. The lim sup and lim inf extend convergence to all bounded sequences and give a clean criterion: converges $\iff$ lim sup = lim inf.</p></div>
+
+  <div class="tc" id="tc34">
+    <button class="tc-hdr" onclick="toggleCard('tc34')">
+      <span class="tc-rn">Thm 3.14</span>
+      <span class="tc-tt">Monotone Convergence Theorem</span>
+      <div class="tags"><span class="tag tcore">core</span><span class="tag texam">exam</span></div>
+      <span class="tc-arr">▸</span>
+    </button>
+    <div class="tc-body" id="tc34-body">
+      <div class="itabs">
+        <button class="itab active" onclick="showTab(this,'tc34','stmt')">Statement</button>
+        <button class="itab" onclick="showTab(this,'tc34','ex')">PS5 Ex.3</button>
+      </div>
+      <div class="tp active" data-c="tc34" data-t="stmt">
+        <div class="box bthm"><div class="bl">Monotone Convergence Theorem</div>
+          <p>If $\{s_n\}$ is monotone and bounded, then $\{s_n\}$ converges.</p>
+          <p>• Increasing + bounded above: $\lim s_n = \sup\{s_n\}$.</p>
+          <p>• Decreasing + bounded below: $\lim s_n = \inf\{s_n\}$.</p>
+        </div>
+        <div class="box bkey"><div class="bl">Proof Idea</div>
+          <p>$s = \sup\{s_n\}$ exists (LUB). Given $\varepsilon > 0$: $s - \varepsilon$ is not an upper bound, so $\exists N: s_N > s - \varepsilon$. For $n \geq N$: $s - \varepsilon < s_N \leq s_n \leq s$. So $|s_n - s| < \varepsilon$.</p>
+        </div>
+      </div>
+      <div class="tp" data-c="tc34" data-t="ex">
+        <div class="box bdef"><div class="bl">PS5 Ex.3 — $s_1 = \sqrt{2}$, $s_{n+1} = \sqrt{2+s_n}$</div>
+          <div class="psteps">
+            <div class="ps"><span class="psn">1</span><span><strong>Bounded above by 2:</strong> If $s_n < 2$, then $s_{n+1} = \sqrt{2+s_n} < \sqrt{4} = 2$. Induction. ✓</span></div>
+            <div class="ps"><span class="psn">2</span><span><strong>Increasing:</strong> $s_{n+1} > s_n \iff (s_n-2)(s_n+1) < 0 \iff s_n < 2$. ✓</span></div>
+            <div class="ps"><span class="psn">3</span><span><strong>MCT:</strong> $L = \lim s_n$ exists. Take limits: $L = \sqrt{2+L}$, so $L^2 - L - 2 = 0$, $(L-2)(L+1) = 0$. Since $L > 0$: $L = 2$.</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tc" id="tc35">
+    <button class="tc-hdr" onclick="toggleCard('tc35')">
+      <span class="tc-rn">3.16–3.17</span>
+      <span class="tc-tt">Lim Sup / Lim Inf — Convergence Characterization</span>
+      <div class="tags"><span class="tag tcore">core</span><span class="tag texam">exam</span></div>
+      <span class="tc-arr">▸</span>
+    </button>
+    <div class="tc-body" id="tc35-body">
+      <div class="itabs">
+        <button class="itab active" onclick="showTab(this,'tc35','stmt')">Definitions & Theorem</button>
+        <button class="itab" onclick="showTab(this,'tc35','ex')">PS5 Ex.2 & 4</button>
+      </div>
+      <div class="tp active" data-c="tc35" data-t="stmt">
+        <div class="box bdef"><div class="bl">Definitions</div>
+          <p>$\limsup_{n\to\infty} x_n = \lim_{n\to\infty} \sup_{k \geq n} x_k$ (decreasing limit of tail sups)</p>
+          <p>$\liminf_{n\to\infty} x_n = \lim_{n\to\infty} \inf_{k \geq n} x_k$ (increasing limit of tail infs)</p>
+        </div>
+        <div class="box bthm" style="margin-top:8px;"><div class="bl">Convergence iff lim sup = lim inf (PS5 Ex.2)</div>
+          <p>$\{x_n\}$ converges $\iff$ $\limsup x_n = \liminf x_n$ (both finite). Common value = $\lim x_n$.</p>
+        </div>
+        <div class="box bthm" style="margin-top:7px;"><div class="bl">Tail Bound</div>
+          <p>If $y > \limsup x_n$, then $\exists N$: $x_n < y$ for all $n \geq N$.</p>
+        </div>
+      </div>
+      <div class="tp" data-c="tc35" data-t="ex">
+        <div class="box bdef"><div class="bl">PS5 Ex.4 — $w_n = (-1)^n(1 + 1/(2n+3))$</div>
+          <p>Even $n$: $w_n \to 1$ from above. Odd $n$: $w_n \to -1$ from below.</p>
+          <p>$\limsup w_n = 1$, $\liminf w_n = -1$. Since $\limsup \neq \liminf$: diverges.</p>
+        </div>
+        <div class="box bdef"><div class="bl">PS5 Ex.4 — $z_n = n^2 - 100n$</div>
+          <p>$z_n = n(n-100) \to +\infty$. So $\limsup = \liminf = +\infty$. Diverges to $+\infty$ (not bounded).</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="sec">
+  <h2><span class="sec-num">03.05</span> Convergence Tests for Series</h2>
+  <div class="prose"><p>For series $\sum a_n$, the necessary condition $a_n \to 0$ is far from sufficient. The tests below give sufficient conditions. Knowing <em>which test to apply</em> — and being able to identify the failure case of each — is a core exam skill.</p></div>
+
+  <div class="tc" id="tc36">
+    <button class="tc-hdr" onclick="toggleCard('tc36')">
+      <span class="tc-rn">Thm 3.33/3.34/3.43</span>
+      <span class="tc-tt">Comparison, Root, Ratio, and Alternating Series Tests</span>
+      <div class="tags"><span class="tag tcore">core</span><span class="tag texam">exam</span></div>
+      <span class="tc-arr">▸</span>
+    </button>
+    <div class="tc-body" id="tc36-body">
+      <div class="itabs">
+        <button class="itab active" onclick="showTab(this,'tc36','stmt')">The Tests</button>
+        <button class="itab" onclick="showTab(this,'tc36','guide')">When to Use</button>
+        <button class="itab" onclick="showTab(this,'tc36','fail')">Failure Cases</button>
+      </div>
+      <div class="tp active" data-c="tc36" data-t="stmt">
+        <div class="box bthm"><div class="bl">Comparison Test</div>
+          <p>If $|a_n| \leq c_n$ and $\sum c_n$ converges, then $\sum a_n$ converges absolutely. If $a_n \geq d_n \geq 0$ and $\sum d_n$ diverges, then $\sum a_n$ diverges.</p>
+        </div>
+        <div class="box bthm" style="margin-top:7px;"><div class="bl">Root Test (Thm 3.33)</div>
+          <p>Let $\alpha = \limsup |a_n|^{1/n}$. If $\alpha < 1$: converges absolutely. If $\alpha > 1$: diverges. If $\alpha = 1$: inconclusive.</p>
+        </div>
+        <div class="box bthm" style="margin-top:7px;"><div class="bl">Ratio Test (Thm 3.34)</div>
+          <p>If $\limsup |a_{n+1}/a_n| < 1$: converges absolutely. If $|a_{n+1}/a_n| \geq 1$ for all large $n$: diverges. If limit $= 1$: inconclusive.</p>
+        </div>
+        <div class="box bthm" style="margin-top:7px;"><div class="bl">Alternating Series Test (Thm 3.43)</div>
+          <p>If $\{c_n\}$ decreasing with $c_n \to 0$, then $\sum (-1)^n c_n$ converges.</p>
+        </div>
+      </div>
+      <div class="tp" data-c="tc36" data-t="guide">
+        <div class="box bkey"><div class="bl">Test Selection Guide</div>
+          <p><strong>Geometric / exponential terms:</strong> Root or Ratio Test.</p>
+          <p><strong>Factorial terms:</strong> Ratio Test (ratios cancel nicely).</p>
+          <p><strong>Polynomial / $1/n^p$ terms:</strong> Comparison or $p$-series.</p>
+          <p><strong>Alternating signs, decreasing terms:</strong> Alternating Series Test.</p>
+          <p><strong>Ratio/Root gives $\alpha = 1$:</strong> try comparison or integral test.</p>
+        </div>
+      </div>
+      <div class="tp" data-c="tc36" data-t="fail">
+        <div class="box bctr"><div class="bl">Root/Ratio Inconclusive at $\alpha = 1$</div>
+          <p>$\sum 1/n$: ratio $\to 1$. Diverges. $\sum 1/n^2$: ratio $\to 1$. Converges. Both give $\alpha = 1$ — no information.</p>
+        </div>
+        <div class="box bctr"><div class="bl">$a_n \to 0$ is Necessary but NOT Sufficient</div>
+          <p>$\sum 1/n$: $1/n \to 0$ but diverges (harmonic series). Do not confuse necessary with sufficient.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tc" id="tc37">
+    <button class="tc-hdr" onclick="toggleCard('tc37')">
+      <span class="tc-rn">Thm 3.54/3.55</span>
+      <span class="tc-tt">Absolute vs. Conditional Convergence; Rearrangement Theorem</span>
+      <div class="tags"><span class="tag tcore">core</span><span class="tag texam">exam</span></div>
+      <span class="tc-arr">▸</span>
+    </button>
+    <div class="tc-body" id="tc37-body">
+      <div class="itabs">
+        <button class="itab active" onclick="showTab(this,'tc37','stmt')">Statements</button>
+        <button class="itab" onclick="showTab(this,'tc37','ex')">Example</button>
+      </div>
+      <div class="tp active" data-c="tc37" data-t="stmt">
+        <div class="box bdef"><div class="bl">Definitions</div>
+          <p><strong>Absolutely convergent:</strong> $\sum |a_n|$ converges.</p>
+          <p><strong>Conditionally convergent:</strong> $\sum a_n$ converges but $\sum |a_n|$ diverges.</p>
+        </div>
+        <div class="box bthm" style="margin-top:7px;"><div class="bl">Absolute ⟹ Convergent</div>
+          <p>Absolutely convergent series converge.</p>
+        </div>
+        <div class="box bthm" style="margin-top:7px;"><div class="bl">Rearrangement Theorem (Riemann, Thm 3.54/3.55)</div>
+          <p>Absolutely convergent: rearrangements converge to the same sum.</p>
+          <p>Conditionally convergent: for any $-\infty \leq \alpha \leq +\infty$, $\exists$ rearrangement converging to $\alpha$.</p>
+        </div>
+      </div>
+      <div class="tp" data-c="tc37" data-t="ex">
+        <div class="box bdef"><div class="bl">Classic Example</div>
+          <p>$\sum_{n=1}^\infty \frac{(-1)^{n+1}}{n} = \ln 2$ (conditional). Can be rearranged to any real value.</p>
+        </div>
+        <div class="box bwarn"><div class="bl">Warning</div>
+          <p>Never "reorder" a conditionally convergent series expecting the same sum. This is one of the most counterintuitive results in real analysis.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     STRATEGY TRAINER
+═══════════════════════════════════════ -->
+<div class="page" id="page-quiz">
+<div class="hero" style="border-left:4px solid var(--quiz);">
+  <div class="ch-badge" style="background:var(--quiz-bg);color:var(--quiz);">Training Mode</div>
+  <h1>Proof Strategy Trainer</h1>
+  <p class="hero-sub">Identify the theorem that applies before attempting any proof steps. This is the core exam skill.</p>
+</div>
+<div class="sec">
+  <h2><span class="sec-num">00.01</span> Instructions</h2>
+  <div class="prose"><p>For each problem, identify the primary theorem(s) to invoke. Commit to an answer before the explanation appears. The goal is not to complete the proof — it is to immediately recognize the proof structure under time pressure.</p></div>
+  <div class="qscore" id="qscore">Score: 0 / 0 answered — 12 remaining</div>
+  <div class="qpbar"><div class="qpfill" id="qpfill" style="width:0%"></div></div>
+</div>
+<div class="sec" id="quiz-area">
+
+<div class="qcard">
+  <div class="qhdr"><div class="qnum">QUESTION 01 — Chapter 2</div>
+    <div class="qtext">Show that $A = \{0\} \cup \{1/n : n \in \mathbb{N}, n > 0\} \subseteq \mathbb{R}$ is compact.</div>
+  </div>
+  <div class="qchoices" id="qc1">
+    <button class="cbtn" onclick="ans(1,this,'W')"><span class="cl">A</span> Apply the Finite Intersection Property (Thm 2.36) directly to $A$.</button>
+    <button class="cbtn" onclick="ans(1,this,'C')"><span class="cl">B</span> Show $A$ is closed (contains all limit points) and bounded; apply Heine-Borel (Thm 2.41).</button>
+    <button class="cbtn" onclick="ans(1,this,'W')"><span class="cl">C</span> Show $A$ is connected (Thm 2.47).</button>
+    <button class="cbtn" onclick="ans(1,this,'W')"><span class="cl">D</span> Use the Cauchy criterion to show every sequence in $A$ converges.</button>
+  </div>
+  <div class="qfb fb-ok" id="qf1"><strong>Correct — Heine-Borel (Thm 2.41).</strong> In $\mathbb{R}$: compact $\iff$ closed + bounded. Bounded: $A \subseteq [0,1]$. Closed: only limit point of $A$ is $0 \in A$. Apply Heine-Borel.</div>
+</div>
+
+<div class="qcard">
+  <div class="qhdr"><div class="qnum">QUESTION 02 — Chapter 2</div>
+    <div class="qtext">Let $A \subseteq \mathbb{R}$ be bounded and closed. Show $\sup A \in A$.</div>
+  </div>
+  <div class="qchoices" id="qc2">
+    <button class="cbtn" onclick="ans(2,this,'W')"><span class="cl">A</span> Use the Archimedean property to find a sequence in $A$ approaching $\sup A$.</button>
+    <button class="cbtn" onclick="ans(2,this,'C')"><span class="cl">B</span> LUB property gives $\sup A \in \mathbb{R}$; Thm 2.28 gives $\sup A \in \bar{A}$; closedness gives $\bar{A} = A$.</button>
+    <button class="cbtn" onclick="ans(2,this,'W')"><span class="cl">C</span> Apply Heine-Borel to get compactness, then argue by contradiction.</button>
+    <button class="cbtn" onclick="ans(2,this,'W')"><span class="cl">D</span> Show $\sup A$ is the limit of a Cauchy sequence in $A$.</button>
+  </div>
+  <div class="qfb fb-ok" id="qf2"><strong>Correct — Chain: LUB → Thm 2.28 → Closure.</strong> Step 1: $A$ bounded $\Rightarrow$ $\sup A$ exists (Thm 1.19). Step 2: $\sup A \in \bar{A}$ (Thm 2.28). Step 3: $A$ closed $\Rightarrow$ $\bar{A} = A$ (Thm 2.27b), so $\sup A \in A$.</div>
+</div>
+
+<div class="qcard">
+  <div class="qhdr"><div class="qnum">QUESTION 03 — Chapter 3</div>
+    <div class="qtext">Let $\{x_n\}$ be bounded in $\mathbb{R}$. Show the set $\mathcal{A}$ of subsequential limits is closed. (PS5 Ex.1)</div>
+  </div>
+  <div class="qchoices" id="qc3">
+    <button class="cbtn" onclick="ans(3,this,'W')"><span class="cl">A</span> Show $\mathcal{A}$ is bounded and apply Heine-Borel.</button>
+    <button class="cbtn" onclick="ans(3,this,'W')"><span class="cl">B</span> Use the monotone convergence theorem.</button>
+    <button class="cbtn" onclick="ans(3,this,'C')"><span class="cl">C</span> Take any limit point $y$ of $\mathcal{A}$; construct a subsequence of $\{x_n\}$ converging to $y$, showing $y \in \mathcal{A}$.</button>
+    <button class="cbtn" onclick="ans(3,this,'W')"><span class="cl">D</span> Apply the Cauchy criterion; every Cauchy sequence in $\mathcal{A}$ converges.</button>
+  </div>
+  <div class="qfb fb-ok" id="qf3"><strong>Correct — Show $\mathcal{A}$ contains all its limit points (definition of closed).</strong> For each $k$, find $a_k \in \mathcal{A}$ with $|a_k - y| < 1/k$. Each $a_k$ is a subseq. limit, so pick $x_{n_k}$ with $|x_{n_k} - a_k| < 1/k$. Then $|x_{n_k} - y| < 2/k \to 0$, so $y \in \mathcal{A}$.</div>
+</div>
+
+<div class="qcard">
+  <div class="qhdr"><div class="qnum">QUESTION 04 — Chapter 2</div>
+    <div class="qtext">Let $A, B \subseteq X$ be connected with $A \cap B \neq \emptyset$. Show $A \cup B$ is connected. (PS4 Ex.6)</div>
+  </div>
+  <div class="qchoices" id="qc4">
+    <button class="cbtn" onclick="ans(4,this,'W')"><span class="cl">A</span> Use Thm 2.47 (connected = interval in $\mathbb{R}$).</button>
+    <button class="cbtn" onclick="ans(4,this,'W')"><span class="cl">B</span> Show $A \cup B$ is closed and bounded.</button>
+    <button class="cbtn" onclick="ans(4,this,'C')"><span class="cl">C</span> Assume $A \cup B = U \cup V$ (separated, nonempty); $A$ and $B$ each connected forces each into one piece; $A \cap B \neq \emptyset$ gives contradiction.</button>
+    <button class="cbtn" onclick="ans(4,this,'W')"><span class="cl">D</span> Show $A \cup B$ satisfies the betweenness property.</button>
+  </div>
+  <div class="qfb fb-ok" id="qf4"><strong>Correct — Contradiction using the definition of connectedness.</strong> If $A \cup B = U \cup V$ separated, then $A \subseteq U$ or $A \subseteq V$ (connectedness of $A$). Same for $B$. If $A \subseteq U$, $B \subseteq V$: $A \cap B \subseteq U \cap V = \emptyset$, contradicting $A \cap B \neq \emptyset$. If both in $U$: $V \cap (A \cup B) = \emptyset$, contradicting $V$ nonempty.</div>
+</div>
+
+<div class="qcard">
+  <div class="qhdr"><div class="qnum">QUESTION 05 — Chapter 3</div>
+    <div class="qtext">Show that Cauchy sequences in $\mathbb{R}$ are bounded. (PS5 Ex.8.1)</div>
+  </div>
+  <div class="qchoices" id="qc5">
+    <button class="cbtn" onclick="ans(5,this,'C')"><span class="cl">A</span> Apply definition with $\varepsilon = 1$: all tail terms lie in $B_1(x_N)$; bound the finite initial segment separately.</button>
+    <button class="cbtn" onclick="ans(5,this,'W')"><span class="cl">B</span> Cauchy sequences converge (Thm 3.11), and convergent sequences are bounded.</button>
+    <button class="cbtn" onclick="ans(5,this,'W')"><span class="cl">C</span> Apply Bolzano-Weierstrass to extract a bounded subsequence.</button>
+    <button class="cbtn" onclick="ans(5,this,'W')"><span class="cl">D</span> Apply the monotone convergence theorem.</button>
+  </div>
+  <div class="qfb fb-ok" id="qf5"><strong>Correct — Direct argument from Cauchy definition.</strong> (Answer B is logically valid but circular if Thm 3.11 hasn't been proved yet.) Apply def with $\varepsilon = 1$: $\exists N$ s.t. $n \geq N \Rightarrow |x_n - x_N| < 1$. Let $M = \max(|x_1 - x_N|, \ldots, |x_{N-1}-x_N|, 1)$. All terms within distance $M$ of $x_N$.</div>
+</div>
+
+<div class="qcard">
+  <div class="qhdr"><div class="qnum">QUESTION 06 — Chapter 3</div>
+    <div class="qtext">Let $s_1 = \sqrt{2}$, $s_{n+1} = \sqrt{2+s_n}$. Show $\{s_n\}$ converges. (PS5 Ex.3)</div>
+  </div>
+  <div class="qchoices" id="qc6">
+    <button class="cbtn" onclick="ans(6,this,'W')"><span class="cl">A</span> Use the Cauchy criterion: show $|s_m - s_n| \to 0$.</button>
+    <button class="cbtn" onclick="ans(6,this,'C')"><span class="cl">B</span> Show $\{s_n\}$ is increasing and bounded above by 2 (by induction); apply the Monotone Convergence Theorem.</button>
+    <button class="cbtn" onclick="ans(6,this,'W')"><span class="cl">C</span> Apply BW to extract a convergent subsequence.</button>
+    <button class="cbtn" onclick="ans(6,this,'W')"><span class="cl">D</span> Show the fixed point $L = \sqrt{2+L}$ has a unique solution and argue directly.</button>
+  </div>
+  <div class="qfb fb-ok" id="qf6"><strong>Correct — Monotone Convergence Theorem.</strong> Induction: $s_n < 2 \Rightarrow s_{n+1} < 2$. Increasing: $s_{n+1} > s_n \iff s_n < 2$ ✓. MCT gives $L$ exists. Take limits: $L^2 - L - 2 = 0$, $L = 2$.</div>
+</div>
+
+<div class="qcard">
+  <div class="qhdr"><div class="qnum">QUESTION 07 — Chapter 1</div>
+    <div class="qtext">Let $X \subseteq \mathbb{R}$ be nonempty and bounded below. Show $\inf X$ exists. (PS1 Ex.7)</div>
+  </div>
+  <div class="qchoices" id="qc7">
+    <button class="cbtn" onclick="ans(7,this,'W')"><span class="cl">A</span> Use BW: a bounded sequence in $X$ has a convergent subsequence whose limit is $\inf X$.</button>
+    <button class="cbtn" onclick="ans(7,this,'C')"><span class="cl">B</span> Form $-X = \{-x: x \in X\}$; show $-X$ bounded above; apply LUB; set $\inf X = -\sup(-X)$. This is Theorem 1.11.</button>
+    <button class="cbtn" onclick="ans(7,this,'W')"><span class="cl">C</span> Show $X$ has a minimum by the well-ordering principle.</button>
+    <button class="cbtn" onclick="ans(7,this,'W')"><span class="cl">D</span> Apply Heine-Borel to the closure of $X$.</button>
+  </div>
+  <div class="qfb fb-ok" id="qf7"><strong>Correct — Theorem 1.11 (reduce inf to sup).</strong> $-X$ nonempty (same as $X$). $X$ bounded below by $m$ $\Rightarrow$ $-m$ is an upper bound of $-X$. LUB gives $\sup(-X)$. Then $\inf X = -\sup(-X)$.</div>
+</div>
+
+<div class="qcard">
+  <div class="qhdr"><div class="qnum">QUESTION 08 — Chapter 2</div>
+    <div class="qtext">Show that $[a,b)$ (with $a < b$) is neither open nor closed as a subset of $\mathbb{R}$. (PS3 Ex.3a)</div>
+  </div>
+  <div class="qchoices" id="qc8">
+    <button class="cbtn" onclick="ans(8,this,'W')"><span class="cl">A</span> Apply Heine-Borel: $[a,b)$ is bounded but not closed, hence not compact, hence not open.</button>
+    <button class="cbtn" onclick="ans(8,this,'W')"><span class="cl">B</span> Show $[a,b)$ is not connected.</button>
+    <button class="cbtn" onclick="ans(8,this,'C')"><span class="cl">C</span> Not closed: $b$ is a limit point not in $[a,b)$. Not open: $a$ is not an interior point (any $N_r(a)$ contains points $< a$).</button>
+    <button class="cbtn" onclick="ans(8,this,'W')"><span class="cl">D</span> Show both $[a,b)^c$ and its complement fail to be open.</button>
+  </div>
+  <div class="qfb fb-ok" id="qf8"><strong>Correct — Check definitions at the boundary points.</strong> Not closed: every $N_r(b)$ contains $b - r/2 \in [a,b)$, so $b$ is a limit point not in the set. Not open: $N_r(a)$ contains $a - r/2 \notin [a,b)$, so $a$ is not an interior point.</div>
+</div>
+
+<div class="qcard">
+  <div class="qhdr"><div class="qnum">QUESTION 09 — Chapter 3</div>
+    <div class="qtext">$x_n = 1/(2n+3)$ converges to $0$ in $(\mathbb{R}, |\cdot|)$ but not in $(\mathbb{R}, d_{\text{disc}})$. Why? (PS5 Ex.4)</div>
+  </div>
+  <div class="qchoices" id="qc9">
+    <button class="cbtn" onclick="ans(9,this,'W')"><span class="cl">A</span> $x_n$ is not a Cauchy sequence in the discrete metric.</button>
+    <button class="cbtn" onclick="ans(9,this,'C')"><span class="cl">B</span> In the discrete metric, convergence requires $x_n = L$ for all large $n$. Since $x_n \neq 0$ for all $n$, $x_n \not\to 0$ (or any point).</button>
+    <button class="cbtn" onclick="ans(9,this,'W')"><span class="cl">C</span> The sequence is unbounded in the discrete metric.</button>
+    <button class="cbtn" onclick="ans(9,this,'W')"><span class="cl">D</span> BW does not apply to the discrete metric.</button>
+  </div>
+  <div class="qfb fb-ok" id="qf9"><strong>Correct — Convergence in discrete metric means eventual equality.</strong> $d_{\text{disc}}(x,y) = 1$ if $x \neq y$. So $d(x_n, 0) < \varepsilon$ for $\varepsilon \leq 1$ requires $x_n = 0$, which never happens. The sequence diverges in the discrete topology despite $x_n \to 0$ metrically.</div>
+</div>
+
+<div class="qcard">
+  <div class="qhdr"><div class="qnum">QUESTION 10 — Chapter 2</div>
+    <div class="qtext">Show $A_\varepsilon = \{x \in \mathbb{R}^2: \inf_{a \in A} d(x,a) < \varepsilon\}$ is open. (PS3 Ex.3c)</div>
+  </div>
+  <div class="qchoices" id="qc10">
+    <button class="cbtn" onclick="ans(10,this,'C')"><span class="cl">A</span> For any $x \in A_\varepsilon$, let $\delta = \varepsilon - d(x,A) > 0$; triangle inequality shows $N_\delta(x) \subseteq A_\varepsilon$.</button>
+    <button class="cbtn" onclick="ans(10,this,'W')"><span class="cl">B</span> Show $A_\varepsilon^c$ is bounded and closed, hence compact.</button>
+    <button class="cbtn" onclick="ans(10,this,'W')"><span class="cl">C</span> Use connectedness (Thm 2.47).</button>
+    <button class="cbtn" onclick="ans(10,this,'W')"><span class="cl">D</span> Show $A_\varepsilon$ is a single open ball.</button>
+  </div>
+  <div class="qfb fb-ok" id="qf10"><strong>Correct — Show every point is interior via triangle inequality.</strong> $x \in A_\varepsilon$ means $d(x,A) < \varepsilon$, so $\delta = \varepsilon - d(x,A) > 0$. For $y$ with $d(x,y) < \delta$: $d(y,A) \leq d(y,x) + d(x,A) < \delta + d(x,A) = \varepsilon$. So $y \in A_\varepsilon$. (Alternatively: $A_\varepsilon = \bigcup_{a \in A} N_\varepsilon(a)$, union of opens, hence open by Thm 2.24a.)</div>
+</div>
+
+<div class="qcard">
+  <div class="qhdr"><div class="qnum">QUESTION 11 — Chapter 1</div>
+    <div class="qtext">For any $\varepsilon > 0$, show $\exists N \in \mathbb{N}$: $1/N < \varepsilon$.</div>
+  </div>
+  <div class="qchoices" id="qc11">
+    <button class="cbtn" onclick="ans(11,this,'W')"><span class="cl">A</span> LUB property: $\{1/n\}$ has infimum 0, so eventually $1/n < \varepsilon$.</button>
+    <button class="cbtn" onclick="ans(11,this,'C')"><span class="cl">B</span> Archimedean property (Thm 1.20a): with $x = \varepsilon$, $y = 1$, $\exists N$: $N\varepsilon > 1$, i.e., $1/N < \varepsilon$.</button>
+    <button class="cbtn" onclick="ans(11,this,'W')"><span class="cl">C</span> BW: the sequence $1/n$ is bounded and has a convergent subsequence approaching $0 < \varepsilon$.</button>
+    <button class="cbtn" onclick="ans(11,this,'W')"><span class="cl">D</span> Density of $\mathbb{Q}$: there is a rational between $0$ and $\varepsilon$.</button>
+  </div>
+  <div class="qfb fb-ok" id="qf11"><strong>Correct — Archimedean Property (Thm 1.20a).</strong> This is the most elementary application. Every $\varepsilon$-$N$ argument uses this to "find $N$ large enough." Apply Thm 1.20(a) with $x = \varepsilon > 0$, $y = 1$: $\exists N$ with $N\varepsilon > 1$, so $1/N < \varepsilon$.</div>
+</div>
+
+<div class="qcard">
+  <div class="qhdr"><div class="qnum">QUESTION 12 — Chapter 3</div>
+    <div class="qtext">Does $\sum_{n=1}^\infty \frac{(-1)^n}{\sqrt{n}}$ converge? Absolutely?</div>
+  </div>
+  <div class="qchoices" id="qc12">
+    <button class="cbtn" onclick="ans(12,this,'C')"><span class="cl">A</span> Converges conditionally: Alternating Series Test ($1/\sqrt{n}$ decreasing to 0); but $\sum 1/\sqrt{n}$ diverges ($p = 1/2 \leq 1$).</button>
+    <button class="cbtn" onclick="ans(12,this,'W')"><span class="cl">B</span> Converges absolutely: use the Ratio Test.</button>
+    <button class="cbtn" onclick="ans(12,this,'W')"><span class="cl">C</span> Diverges: the terms do not go to 0.</button>
+    <button class="cbtn" onclick="ans(12,this,'W')"><span class="cl">D</span> Converges conditionally: use the Root Test.</button>
+  </div>
+  <div class="qfb fb-ok" id="qf12"><strong>Correct — AST for convergence; $p$-series for non-absolute.</strong> $c_n = 1/\sqrt{n}$ decreases to 0, so AST (Thm 3.43) gives convergence. But $\sum 1/\sqrt{n}$ is $p$-series with $p = 1/2 < 1$: diverges. So convergence is only conditional.</div>
+</div>
+
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     PRACTICE PROBLEMS
+═══════════════════════════════════════ -->
+<div class="page" id="page-prac">
+<div class="hero" style="border-left:4px solid var(--prac);">
+  <div class="ch-badge" style="background:var(--prac-bg);color:var(--prac);">Practice Mode</div>
+  <h1>Practice Problems</h1>
+  <p class="hero-sub">Complete proofs with progressive hints. Write from scratch before clicking hints.</p>
+</div>
+<div class="sec">
+  <h2><span class="sec-num">00.02</span> How to Use</h2>
+  <div class="prose"><p>Attempt each proof on paper first. When stuck: Hint 1 names the theorem, Hint 2 gives the proof structure, Hint 3 gives the key steps. After hints, write the clean proof yourself. The goal is to train the muscle memory of starting proofs correctly.</p></div>
+</div>
+<div class="sec">
+
+<div class="prcard">
+  <div class="prhdr">
+    <div class="prnum">PROBLEM 01</div>
+    <div class="qtext" style="font-size:.95rem;">Let $X \subseteq \mathbb{R}$ be nonempty and bounded below. Prove that $\inf X$ exists.</div>
+    <div class="prsrc">PS1 Ex.7 / Rudin Thm 1.11</div>
+  </div>
+  <div class="prbody">
+    <div class="hints">
+      <button class="hbtn" onclick="toggleH('p1h1')">▸ Hint 1 — Which theorem?</button>
+      <div class="hcontent" id="p1h1"><div class="hlvl">HINT 1/3 — THEOREM ID</div>This is Theorem 1.11. Strategy: reduce $\inf$ to $\sup$ by negating. Form $-X$ and apply the LUB property.</div>
+      <button class="hbtn" onclick="toggleH('p1h2')">▸ Hint 2 — Proof structure</button>
+      <div class="hcontent" id="p1h2"><div class="hlvl">HINT 2/3 — STRUCTURE</div>Define $-X = \{-x: x \in X\}$. Show (1) $-X \neq \emptyset$ and (2) $-X$ bounded above. Then $\alpha = \sup(-X)$ exists by LUB. Claim: $\inf X = -\alpha$.</div>
+      <button class="hbtn" onclick="toggleH('p1h3')">▸ Hint 3 — Key steps</button>
+      <div class="hcontent" id="p1h3"><div class="hlvl">HINT 3/3 — DETAILS</div>$X$ bounded below by $m$: $m \leq x$ for all $x$, so $-m \geq -x$ for all $-x \in -X$. Thus $-m$ is an upper bound. Now $\alpha = \sup(-X)$. Show $-\alpha = \inf X$: (i) $-\alpha \leq x$ for all $x \in X$ (since $-x \leq \alpha$); (ii) if $\beta > -\alpha$, then $-\beta < \alpha$, so $\exists -x \in -X$ with $-x > -\beta$, i.e., $x < \beta$ — so $\beta$ is not a lower bound.</div>
+      <button class="hbtn" onclick="toggleH('p1sol')" style="border-color:var(--def-border);color:var(--ch2);">▸ Full Solution</button>
+      <div class="solcontent" id="p1sol">
+        <p><strong>Proof.</strong> Let $-X = \{-x: x \in X\}$. Since $X \neq \emptyset$, $-X \neq \emptyset$. Since $X$ is bounded below, $\exists m \in \mathbb{R}$: $m \leq x$ for all $x \in X$. Then $-m \geq -x$ for all $-x \in -X$, so $-X$ is bounded above. By the LUB property, $\alpha = \sup(-X)$ exists in $\mathbb{R}$.</p>
+        <p>Claim: $\inf X = -\alpha$. (i) For any $x \in X$: $-x \leq \alpha$, so $x \geq -\alpha$. Thus $-\alpha$ is a lower bound of $X$. (ii) Let $\beta > -\alpha$. Then $-\beta < \alpha = \sup(-X)$, so $-\beta$ is not an upper bound of $-X$: $\exists -x \in -X$ with $-x > -\beta$, i.e., $x < \beta$. So $\beta$ is not a lower bound of $X$. Hence $-\alpha = \inf X$. $\square$</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="prcard">
+  <div class="prhdr">
+    <div class="prnum">PROBLEM 02</div>
+    <div class="qtext" style="font-size:.95rem;">Show that $A = \{0\} \cup \{1/n : n \in \mathbb{N}, n > 0\}$ is compact.</div>
+    <div class="prsrc">PS3 Ex.7</div>
+  </div>
+  <div class="prbody">
+    <div class="hints">
+      <button class="hbtn" onclick="toggleH('p2h1')">▸ Hint 1 — Which theorem?</button>
+      <div class="hcontent" id="p2h1"><div class="hlvl">HINT 1/3</div>Heine-Borel (Thm 2.41) in $\mathbb{R}$: compact $\iff$ closed + bounded. Show both properties.</div>
+      <button class="hbtn" onclick="toggleH('p2h2')">▸ Hint 2 — Proof structure</button>
+      <div class="hcontent" id="p2h2"><div class="hlvl">HINT 2/3</div>Bounded: $A \subseteq [0,1]$. Closed: find all limit points of $A$. The sequence $1/n \to 0$, so $0$ is a limit point. For any $p \neq 0$, argue that only finitely many $1/n$ are near $p$, so $p$ cannot be a limit point.</div>
+      <button class="hbtn" onclick="toggleH('p2h3')">▸ Hint 3 — Key steps</button>
+      <div class="hcontent" id="p2h3"><div class="hlvl">HINT 3/3</div>For $p \neq 0$: for any fixed $p$, only finitely many $1/n$ satisfy $|p - 1/n| < |p|/2$ (since $1/n \to 0$). So there are finitely many points of $A$ near $p$, meaning the minimum distance from $p$ to other points in $A \setminus \{p\}$ is some $r > 0$. Then $N_r(p)$ contains no point of $A$ other than possibly $p$, so $p$ is not a limit point.</div>
+      <button class="hbtn" onclick="toggleH('p2sol')" style="border-color:var(--def-border);color:var(--ch2);">▸ Full Solution</button>
+      <div class="solcontent" id="p2sol">
+        <p><strong>Proof.</strong> We show $A$ is closed and bounded, then apply Heine-Borel.</p>
+        <p><em>Bounded:</em> All elements satisfy $0 \leq a \leq 1$, so $A \subseteq [0,1]$.</p>
+        <p><em>Closed:</em> We show the only limit point of $A$ is $0$, which is in $A$. The sequence $1/n \to 0$, so every neighborhood of $0$ contains infinitely many points of $A$; thus $0$ is a limit point. For any $p \neq 0$: since $1/n \to 0$, only finitely many $n$ satisfy $|1/n - p| \leq |p|/2$. So $\{1/n : |1/n - p| \leq |p|/2\} \cup \{0\}$ is a finite subset of $A$. Let $r = \min\{|p - a| : a \in A, a \neq p\} > 0$ (minimum over a finite nonempty set). Then $N_r(p)$ contains no point of $A$ except possibly $p$ itself, so $p$ is not a limit point of $A$.</p>
+        <p>Since the only limit point is $0 \in A$, $A$ is closed. By Heine-Borel (Thm 2.41), $A$ is compact. $\square$</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="prcard">
+  <div class="prhdr">
+    <div class="prnum">PROBLEM 03</div>
+    <div class="qtext" style="font-size:.95rem;">Let $A \subseteq \mathbb{R}$ be nonempty, bounded, and closed. Prove $\sup A \in A$.</div>
+    <div class="prsrc">PS3 Ex.4 / Rudin Thm 2.28</div>
+  </div>
+  <div class="prbody">
+    <div class="hints">
+      <button class="hbtn" onclick="toggleH('p3h1')">▸ Hint 1 — Which theorem?</button>
+      <div class="hcontent" id="p3h1"><div class="hlvl">HINT 1/3</div>Three-step chain: (1) LUB → $\sup A$ exists; (2) Thm 2.28 → $\sup A \in \bar{A}$; (3) $A$ closed → $\bar{A} = A$.</div>
+      <button class="hbtn" onclick="toggleH('p3h2')">▸ Hint 2 — Proof structure</button>
+      <div class="hcontent" id="p3h2"><div class="hlvl">HINT 2/3</div>It suffices to show $s = \sup A$ is in $\bar{A}$. Thm 2.28 does this directly. Then closedness gives $\bar{A} = A$.</div>
+      <button class="hbtn" onclick="toggleH('p3h3')">▸ Hint 3 — Direct proof of Thm 2.28</button>
+      <div class="hcontent" id="p3h3"><div class="hlvl">HINT 3/3</div>If $s \in A$: done. If $s \notin A$: for any $\varepsilon > 0$, $s - \varepsilon$ is not an upper bound of $A$ (def of sup), so $\exists x \in A$ with $s - \varepsilon < x \leq s$. Since $s \notin A$ and $x \in A$, $x \neq s$. So $N_\varepsilon(s)$ contains $x \in A \setminus \{s\}$, making $s$ a limit point.</div>
+      <button class="hbtn" onclick="toggleH('p3sol')" style="border-color:var(--def-border);color:var(--ch2);">▸ Full Solution</button>
+      <div class="solcontent" id="p3sol">
+        <p><strong>Proof.</strong> Since $A$ is nonempty and bounded above, $s = \sup A$ exists (Thm 1.19). We show $s \in \bar{A}$ (Thm 2.28).</p>
+        <p>If $s \in A$, then $s \in \bar{A}$. Suppose $s \notin A$. For any $\varepsilon > 0$: since $s - \varepsilon < s = \sup A$, the value $s - \varepsilon$ is not an upper bound, so $\exists x \in A$ with $s - \varepsilon < x \leq s$. Since $s \notin A$ and $x \in A$, we have $x \neq s$. Thus $x \in A \cap N_\varepsilon(s)$ with $x \neq s$, making $s$ a limit point of $A$. Hence $s \in \bar{A}$.</p>
+        <p>Since $A$ is closed: $A = \bar{A}$ (Thm 2.27b). Thus $\sup A = s \in A$. $\square$</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="prcard">
+  <div class="prhdr">
+    <div class="prnum">PROBLEM 04</div>
+    <div class="qtext" style="font-size:.95rem;">Let $A, B \subseteq X$ be connected with $A \cap B \neq \emptyset$. Show $A \cup B$ is connected.</div>
+    <div class="prsrc">PS4 Ex.6</div>
+  </div>
+  <div class="prbody">
+    <div class="hints">
+      <button class="hbtn" onclick="toggleH('p4h1')">▸ Hint 1 — Which theorem?</button>
+      <div class="hcontent" id="p4h1"><div class="hlvl">HINT 1/3</div>Definition of connectedness + proof by contradiction. A set is connected iff it cannot be split into two nonempty separated sets.</div>
+      <button class="hbtn" onclick="toggleH('p4h2')">▸ Hint 2 — Proof structure</button>
+      <div class="hcontent" id="p4h2"><div class="hlvl">HINT 2/3</div>Assume $A \cup B = U \cup V$ with $U, V$ nonempty and separated. Since $A$ is connected, $A \subseteq U$ or $A \subseteq V$. Same for $B$. Consider cases.</div>
+      <button class="hbtn" onclick="toggleH('p4h3')">▸ Hint 3 — The contradiction</button>
+      <div class="hcontent" id="p4h3"><div class="hlvl">HINT 3/3</div>Case $A \subseteq U$, $B \subseteq V$: $A \cap B \subseteq U \cap V = \emptyset$, contradicting $A \cap B \neq \emptyset$. Case $A \subseteq U$, $B \subseteq U$: $V \cap (A \cup B) = \emptyset$, contradicting $V$ nonempty.</div>
+      <button class="hbtn" onclick="toggleH('p4sol')" style="border-color:var(--def-border);color:var(--ch2);">▸ Full Solution</button>
+      <div class="solcontent" id="p4sol">
+        <p><strong>Proof.</strong> Suppose for contradiction $A \cup B$ is not connected. Then $A \cup B = U \cup V$ where $U, V$ are nonempty and separated: $U \cap \bar{V} = \bar{U} \cap V = \emptyset$.</p>
+        <p>Since $A \subseteq U \cup V$ and $A$ is connected, $A \cap U$ and $A \cap V$ are separated with union $A$. Connectedness of $A$ forces one to be empty: $A \subseteq U$ or $A \subseteq V$. Similarly $B \subseteq U$ or $B \subseteq V$.</p>
+        <p><em>Case 1:</em> $A \subseteq U$, $B \subseteq V$. Then any $p \in A \cap B$ satisfies $p \in U$ and $p \in V$. But separated sets satisfy $U \cap V = \emptyset$ (since $p \in U$ and $p \in V \subseteq \bar{V}$ contradicts $U \cap \bar{V} = \emptyset$). This contradicts $A \cap B \neq \emptyset$.</p>
+        <p><em>Case 2:</em> $A \subseteq U$, $B \subseteq U$. Then $A \cup B \subseteq U$, so $V \cap (A \cup B) = \emptyset$, contradicting $V$ nonempty. (Cases with $A$ or $B$ in $V$ are symmetric.)</p>
+        <p>All cases yield contradictions. Hence $A \cup B$ is connected. $\square$</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="prcard">
+  <div class="prhdr">
+    <div class="prnum">PROBLEM 05</div>
+    <div class="qtext" style="font-size:.95rem;">Show that Cauchy sequences are bounded.</div>
+    <div class="prsrc">PS5 Ex.8.1</div>
+  </div>
+  <div class="prbody">
+    <div class="hints">
+      <button class="hbtn" onclick="toggleH('p5h1')">▸ Hint 1 — Which theorem?</button>
+      <div class="hcontent" id="p5h1"><div class="hlvl">HINT 1/3</div>No advanced theorem needed. Apply the Cauchy definition directly with $\varepsilon = 1$.</div>
+      <button class="hbtn" onclick="toggleH('p5h2')">▸ Hint 2 — Proof structure</button>
+      <div class="hcontent" id="p5h2"><div class="hlvl">HINT 2/3</div>Get $N$ from the def with $\varepsilon = 1$: all $n \geq N$ terms lie within distance 1 of $x_N$. The finitely many terms $x_1, \ldots, x_{N-1}$ have finite distances from $x_N$. Take the max.</div>
+      <button class="hbtn" onclick="toggleH('p5h3')">▸ Hint 3 — Key steps</button>
+      <div class="hcontent" id="p5h3"><div class="hlvl">HINT 3/3</div>Let $M = \max(d(x_1, x_N), \ldots, d(x_{N-1}, x_N), 1)$. For any $n$: if $n \geq N$, $d(x_n, x_N) < 1 \leq M$; if $n < N$, $d(x_n, x_N) \leq M$. All terms lie in $B_M(x_N)$.</div>
+      <button class="hbtn" onclick="toggleH('p5sol')" style="border-color:var(--def-border);color:var(--ch2);">▸ Full Solution</button>
+      <div class="solcontent" id="p5sol">
+        <p><strong>Proof.</strong> Since $\{x_n\}$ is Cauchy, apply the definition with $\varepsilon = 1$: $\exists N \in \mathbb{N}$ s.t. $m, n \geq N \Rightarrow d(x_m, x_n) < 1$. In particular, for all $n \geq N$: $d(x_n, x_N) < 1$.</p>
+        <p>Let $M = \max\{d(x_1, x_N), d(x_2, x_N), \ldots, d(x_{N-1}, x_N), 1\}$ (finite maximum, well-defined).</p>
+        <p>For any $n$: if $n \geq N$, $d(x_n, x_N) < 1 \leq M$; if $n < N$, $d(x_n, x_N) \leq M$ by definition. Thus all terms of $\{x_n\}$ lie in the closed ball $\overline{B_M(x_N)}$, so $\{x_n\}$ is bounded. $\square$</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="prcard">
+  <div class="prhdr">
+    <div class="prnum">PROBLEM 06</div>
+    <div class="qtext" style="font-size:.95rem;">Let $s_1 = \sqrt{2}$, $s_{n+1} = \sqrt{2 + s_n}$. Prove $s_n \to 2$.</div>
+    <div class="prsrc">PS5 Ex.3</div>
+  </div>
+  <div class="prbody">
+    <div class="hints">
+      <button class="hbtn" onclick="toggleH('p6h1')">▸ Hint 1 — Which theorem?</button>
+      <div class="hcontent" id="p6h1"><div class="hlvl">HINT 1/3</div>Monotone Convergence Theorem. Show (1) $s_n < 2$ for all $n$ (bounded above), (2) $s_n$ increasing. MCT gives $L = \lim s_n$; then solve $L = \sqrt{2+L}$.</div>
+      <button class="hbtn" onclick="toggleH('p6h2')">▸ Hint 2 — Proof structure</button>
+      <div class="hcontent" id="p6h2"><div class="hlvl">HINT 2/3</div>Bounded (induction): $s_n < 2 \Rightarrow s_{n+1} = \sqrt{2+s_n} < \sqrt{4} = 2$. Increasing: $s_{n+1} > s_n \iff 2 + s_n > s_n^2 \iff (s_n-2)(s_n+1) < 0$, which holds iff $s_n < 2$.</div>
+      <button class="hbtn" onclick="toggleH('p6h3')">▸ Hint 3 — Finding the limit</button>
+      <div class="hcontent" id="p6h3"><div class="hlvl">HINT 3/3</div>MCT gives $L$ exists. Since $s_{n+1} = \sqrt{2+s_n}$, take limits: $L = \sqrt{2+L}$, so $L^2 = 2+L$, $(L-2)(L+1) = 0$. Since $L \geq s_1 > 0$, $L = 2$.</div>
+      <button class="hbtn" onclick="toggleH('p6sol')" style="border-color:var(--def-border);color:var(--ch2);">▸ Full Solution</button>
+      <div class="solcontent" id="p6sol">
+        <p><strong>Proof.</strong></p>
+        <p><em>Step 1: $s_n < 2$ for all $n$.</em> Base: $s_1 = \sqrt{2} < 2$. Inductive step: if $s_n < 2$, then $s_{n+1} = \sqrt{2+s_n} < \sqrt{4} = 2$.</p>
+        <p><em>Step 2: $\{s_n\}$ is increasing.</em> $s_{n+1} > s_n \iff \sqrt{2+s_n} > s_n \iff 2+s_n > s_n^2$ (since $s_n > 0$) $\iff s_n^2 - s_n - 2 < 0 \iff (s_n-2)(s_n+1) < 0$. Since $s_n > 0$, this holds iff $s_n < 2$. ✓</p>
+        <p><em>Step 3: Apply MCT.</em> $\{s_n\}$ is increasing and bounded above by 2, so $L = \lim s_n$ exists.</p>
+        <p><em>Step 4: Find $L$.</em> Since the map $x \mapsto \sqrt{2+x}$ is continuous, $L = \sqrt{2+L}$. So $L^2 - L - 2 = 0$, $(L-2)(L+1) = 0$. Since $L \geq s_1 = \sqrt{2} > 0$: $L = 2$. $\square$</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div>
+</div>
+
+<script>
+// PAGE SWITCHING
+const tabClasses={ch1:'a1',ch2:'a2',ch3:'a3',quiz:'aq',prac:'ap'};
+function showPage(n){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t=>t.className='nav-tab');
+  document.getElementById('page-'+n).classList.add('active');
+  const t=document.getElementById('tab-'+n);
+  if(t&&tabClasses[n])t.classList.add(tabClasses[n]);
+  window.scrollTo(0,0);
+}
+
+// ACCORDION
+function toggleCard(id){
+  const body=document.getElementById(id+'-body');
+  const hdr=document.querySelector('#'+id+' .tc-hdr');
+  const open=body.classList.contains('open');
+  body.classList.toggle('open',!open);
+  hdr.classList.toggle('open',!open);
+  if(!open){
+    const panels=body.querySelectorAll('.tp');
+    const tabs=body.querySelectorAll('.itab');
+    panels.forEach(p=>p.classList.remove('active'));
+    tabs.forEach(t=>t.classList.remove('active'));
+    if(panels[0])panels[0].classList.add('active');
+    if(tabs[0])tabs[0].classList.add('active');
+  }
+}
+
+// INNER TABS
+function showTab(btn,cid,tid){
+  const body=document.getElementById(cid+'-body');
+  body.querySelectorAll('.itab').forEach(t=>t.classList.remove('active'));
+  body.querySelectorAll('.tp').forEach(p=>p.classList.remove('active'));
+  btn.classList.add('active');
+  const panel=body.querySelector('[data-c="'+cid+'"][data-t="'+tid+'"]');
+  if(panel)panel.classList.add('active');
+}
+
+// QUIZ
+let score=0,answered=new Set();
+function ans(n,btn,res){
+  if(answered.has(n))return;
+  answered.add(n);
+  const c=document.getElementById('qc'+n);
+  const fb=document.getElementById('qf'+n);
+  btn.classList.add(res==='C'?'correct':'wrong');
+  if(res==='C')score++;
+  else c.querySelectorAll('.cbtn').forEach(b=>{if(b.getAttribute('onclick').includes("'C'"))b.classList.add('revealed');});
+  fb.classList.add('show');
+  c.querySelectorAll('.cbtn').forEach(b=>{b.style.cursor='default';b.onclick=null;});
+  const pct=Math.round(answered.size/12*100);
+  document.getElementById('qpfill').style.width=pct+'%';
+  document.getElementById('qscore').textContent='Score: '+score+' / '+answered.size+' answered ('+(12-answered.size)+' remaining)';
+}
+
+// HINTS
+function toggleH(id){document.getElementById(id).classList.toggle('show');}
+
+// SCROLL PROGRESS
+window.addEventListener('scroll',()=>{
+  const h=document.documentElement.scrollHeight-window.innerHeight;
+  document.getElementById('pfill').style.width=(h>0?window.scrollY/h*100:0)+'%';
+});
+
+function initAll(){
+  document.getElementById('tab-ch1').classList.add('a1');
+}
+</script>
+</body>
+</html>
